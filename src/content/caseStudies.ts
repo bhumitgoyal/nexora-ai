@@ -601,12 +601,11 @@ export const caseStudies: CaseStudy[] = [
     ],
     tech: ["Astro", "TypeScript", "Google Apps Script", "Google Sheets", "ffmpeg", "Figma", "Vercel"],
   },
-  // Client deliberately unnamed: the work is under NDA. Keep their name, internal
-  // terms, figures and demo link out of this entry.
+  // Keep the client's internal terms, figures and the demo link out of this entry.
   {
     slug: "client-health-dashboard",
-    client: "Professional Services Firm",
-    industry: "B2B · Account Intelligence",
+    client: "Adfactors PR",
+    industry: "PR & Communications",
     title: "A client health dashboard that turns one Excel sheet into renewals, dues and at-risk accounts at a glance.",
     summary:
       "Drop in the spreadsheet the team already keeps and it becomes a working dashboard: which contracts are ending, who owes what, and which clients need attention first. The sheet is read in the browser and never uploaded.",

@@ -28,9 +28,16 @@ function fitSize(text, maxWidth, cap = 128, floor = 60, factor = 0.6) {
 }
 
 // Rasterize a real logo (SVG or PNG) to a transparent PNG data URI, fit in a box.
-async function logoDataUri(file, box = 640) {
+// Empty margins are trimmed; markWidth keeps only the left part of a wide lockup
+// (in trimmed px), so the symbol fills the tile and the wordmark doesn't shrink it.
+async function logoDataUri({ file, markWidth }, box = 640) {
   const isSvg = file.toLowerCase().endsWith(".svg");
-  const buf = await sharp(file, isSvg ? { density: 400 } : {})
+  let src = isSvg ? file : await sharp(file).trim().png().toBuffer();
+  if (markWidth) {
+    const { height } = await sharp(src).metadata();
+    src = await sharp(src).extract({ left: 0, top: 0, width: markWidth, height }).png().toBuffer();
+  }
+  const buf = await sharp(src, isSvg ? { density: 400 } : {})
     .resize({ width: box, height: box, fit: "inside", withoutEnlargement: false })
     .png()
     .toBuffer();
@@ -75,17 +82,19 @@ async function poster({ slug, name, subtitle, caps, accent, icon, logo, tileBg }
 // Real, approved client logos (sourced from each brand's official site / assets).
 // accent = the brand's real colour; tileBg defaults to white, navy for the
 // white-on-transparent VIT crest so it stays visible.
-const SWG = { file: "scripts/logos/swg.webp", accent: "#1E63A8" };
+const SWG = { file: "scripts/logos/swg.webp", markWidth: 228, accent: "#1E63A8" };
+const ADFACTORS = { file: "scripts/logos/adfactors-mark.svg", accent: "#E28F26", tileBg: "#E28F26" };
 const LOGOS = {
   "southwest-gases-voice-concierge": SWG,
   "southwest-gases-erp": SWG,
   "southwest-gases-delivery-schedule": SWG,
   "swg-delivery-connector": SWG,
   "gohappy-club-member-assistant": { file: "scripts/logos/gohappy.png", accent: "#F26522" },
-  "vitopia-campus-assistant": { file: "scripts/logos/vit.webp", accent: "#2D6CDF", tileBg: "#0A1B45" },
+  "vitopia-campus-assistant": { file: "scripts/logos/vit.webp", markWidth: 586, accent: "#2D6CDF", tileBg: "#0A1B45" },
   "nuvero-outreach-engine": { file: "scripts/logos/nuvero.png", accent: "#C1121F" },
   "nuvero-automation-workflows": { file: "scripts/logos/nuvero.png", accent: "#C1121F" },
-  "adfactors-pr-wire-booking": { file: "scripts/logos/adfactors.svg", accent: "#E28F26" },
+  "adfactors-pr-wire-booking": ADFACTORS,
+  "client-health-dashboard": ADFACTORS,
   "figured-media-website": { file: "scripts/logos/figured.svg", accent: "#FF7DAA", tileBg: "#FF7DAA" },
 };
 
@@ -105,7 +114,7 @@ const DEPLOYMENTS = [
   { slug: "swg-delivery-connector", name: "Southwest Gases", subtitle: "AI Connector (MCP)", caps: "READ-ONLY  ·  CHATGPT  ·  CLAUDE", accent: "#6366F1", icon: "plug" },
   { slug: "digital-protection-desk", name: "Protection Desk", subtitle: "Takedown Infrastructure", caps: "DETECT  ·  PROVE  ·  REPORT", accent: "#C1121F", icon: "shield-check" },
   { slug: "figured-media-website", name: "Figured Media", subtitle: "Web Presence", caps: "FILMS  ·  CREATORS  ·  ENQUIRIES", accent: "#C1121F", icon: "clapperboard" },
-  { slug: "client-health-dashboard", name: "Client Health", subtitle: "Excel to Dashboard", caps: "RENEWALS  ·  DUES  ·  AT-RISK", accent: "#0E7C86", icon: "chart-column" },
+  { slug: "client-health-dashboard", name: "Adfactors PR", subtitle: "Client Health Dashboard", caps: "RENEWALS  ·  DUES  ·  AT-RISK", accent: "#0E7C86", icon: "chart-column" },
   { slug: "nuvero-automation-workflows", name: "Nuvero AI", subtitle: "Automation Workflows", caps: "CONTENT  ·  DISTRIBUTION  ·  FOLLOW-UPS", accent: "#DB2777", icon: "workflow" },
 ];
 
@@ -115,7 +124,7 @@ const only = process.argv.slice(2);
 const targets = only.length ? DEPLOYMENTS.filter((d) => only.includes(d.slug)) : DEPLOYMENTS;
 const res = await Promise.all(targets.map(async (d) => {
   const L = LOGOS[d.slug];
-  const opts = L ? { ...d, accent: L.accent, tileBg: L.tileBg, logo: await logoDataUri(L.file) } : d;
+  const opts = L ? { ...d, accent: L.accent, tileBg: L.tileBg, logo: await logoDataUri(L) } : d;
   const i = await poster(opts);
   return `${d.slug}: ${i.width}x${i.height}${L ? "  [real logo]" : ""}`;
 }));
