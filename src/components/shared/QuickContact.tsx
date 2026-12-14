@@ -53,7 +53,7 @@ export function QuickContact() {
                 type="button"
                 onClick={() => setOpen(true)}
                 aria-label="Get in touch"
-                className="press inline-flex min-h-12 min-w-12 items-center justify-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-4 text-sm font-semibold text-white shadow-[var(--shadow-hard-sm)] transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]"
+                className="press inline-flex min-h-12 min-w-12 items-center justify-center gap-2 border-2 border-[var(--color-border)] bg-[var(--color-brand)] px-4 text-sm font-semibold text-white shadow-[var(--shadow-hard-sm)] transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]"
               >
                 <MessageCircle aria-hidden className="size-4" />
                 <span className="hidden sm:inline">Get in touch</span>

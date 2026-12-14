@@ -45,7 +45,7 @@ export const pricingTiers: PricingTier[] = [
       "Zero lock-in architecture",
       "Executive summary and technical spec",
     ],
-    ctaText: "Commission an audit sprint →",
+    ctaText: "Commission an audit sprint",
     ctaHref: "/contact?tier=sprint",
   },
   {
@@ -76,7 +76,7 @@ export const pricingTiers: PricingTier[] = [
       "Runs on your cloud",
       "Fixed price with zero overruns",
     ],
-    ctaText: "Scope a core system →",
+    ctaText: "Scope a core system",
     ctaHref: "/contact?tier=core",
   },
   {
@@ -105,7 +105,7 @@ export const pricingTiers: PricingTier[] = [
       "Enterprise security compliance",
       "Dedicated Slack and WhatsApp channel",
     ],
-    ctaText: "Discuss enterprise scope →",
+    ctaText: "Discuss enterprise scope",
     ctaHref: "/contact?tier=enterprise",
   },
   {
@@ -133,7 +133,7 @@ export const pricingTiers: PricingTier[] = [
       "No long-term contracts",
       "Cancel anytime",
     ],
-    ctaText: "Retain engineering support →",
+    ctaText: "Retain engineering support",
     ctaHref: "/contact?tier=retainer",
   },
 ];

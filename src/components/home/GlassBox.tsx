@@ -52,32 +52,32 @@ const PLATES: Plate[] = [
 // Trust as an outcome: black-box AI asks for faith - the layer shows its work.
 export function GlassBox() {
   return (
-    <section id="security" className="relative scroll-mt-24 border-t border-[var(--color-border)] py-24 md:py-32">
+    <section id="security" className="relative scroll-mt-24 border-t border-[var(--color-border)] section-y">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="Glass box, not black box"
           title="Infrastructure you can read."
           subtitle="Every decision inspectable. Every outcome auditable. All of it yours."
         />
 
-        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-px border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
           {PLATES.map((plate, i) => {
             const Icon = plate.icon;
             return (
               <Reveal key={plate.title} delay={i * 0.05} className="h-full">
-                <div className="flex h-full flex-col gap-3 bg-[var(--color-bg)] p-6 transition-colors hover:bg-[var(--color-bg-elev)] md:p-7">
+                <div className="flex h-full flex-col gap-3 border-t-2 border-[var(--color-border)] py-7">
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex size-9 items-center justify-center border-[1.5px] border-[var(--color-brand)] text-[var(--color-brand)]">
-                      <Icon className="size-4" />
-                    </span>
+                    <Icon aria-hidden strokeWidth={1.5} className="size-9 text-[var(--color-brand)]" />
                     <span className="eyebrow text-[var(--color-fg-muted)]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h3 className="font-display text-lg font-semibold tracking-tight">
+                  <h3 className="font-display text-title-3 font-bold">
                     {plate.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[var(--color-fg-muted)]">
+                  <p className="text-callout leading-relaxed text-[var(--color-fg-muted)]">
                     {plate.body}
                   </p>
                 </div>
@@ -87,7 +87,7 @@ export function GlassBox() {
         </div>
 
         <Reveal delay={0.2}>
-          <p className="eyebrow mx-auto mt-8 max-w-md text-center text-[var(--color-fg-muted)]">
+          <p className="eyebrow mt-4 text-[var(--color-fg-muted)]">
             Questions on data handling? Ask before kickoff and we&apos;ll put it in writing.
           </p>
         </Reveal>

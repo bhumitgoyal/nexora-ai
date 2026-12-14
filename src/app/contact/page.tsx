@@ -2,6 +2,7 @@
 import { pageMetadata } from "@/lib/seo";
 import { Mail, Phone, MessageCircle, MapPin, Clock } from "lucide-react";
 import { site } from "@/content/site";
+import { MaskReveal } from "@/components/shared/MaskReveal";
 import { Reveal } from "@/components/shared/Reveal";
 import { ContactForm } from "@/components/shared/ContactForm";
 import { SocialLinks } from "@/components/shared/SocialLinks";
@@ -38,108 +39,77 @@ const channels = [
 export default function ContactPage() {
   return (
     <>
-      <section id="book" className="relative isolate overflow-hidden py-24 md:py-32">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-
-        <div className="container-x relative z-10">
-          <div className="flex flex-col gap-6">
-            <Reveal priority>
-              <span className="eyebrow inline-flex w-fit items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1 text-[var(--color-fg-muted)]">
-                <span className="size-1.5 animate-pulse bg-[var(--color-success)]" />
+      <section id="book" className="band-ink relative isolate overflow-clip">
+        <div aria-hidden className="grid-bg absolute inset-0 -z-10 opacity-20" />
+        <div className="container-x grid grid-cols-1 gap-12 py-12 md:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div className="flex flex-col gap-10 lg:sticky lg:top-28 lg:self-start">
+            <div className="flex flex-col gap-6">
+              <p className="eyebrow flex items-center gap-2 text-[var(--color-fg)]">
+                <span aria-hidden className="size-2 bg-[var(--color-brand)]" />
                 Booking discovery calls
-              </span>
-            </Reveal>
-            <Reveal priority delay={0.05}>
-              <h1 className="max-w-3xl text-balance font-display font-semibold text-title-1">
-                Open a <span className="text-[var(--color-brand)]">work order</span>.
+              </p>
+              <h1 className="font-display text-display font-bold leading-[1.12]!">
+                <MaskReveal priority delay={0.05}>Open a</MaskReveal>{" "}
+                <MaskReveal priority delay={0.11}>work order.</MaskReveal>
               </h1>
-            </Reveal>
-            <Reveal priority delay={0.1}>
-              <p className="max-w-2xl text-pretty text-base text-[var(--color-fg-muted)] md:text-lg">
-                Tell us about the workflow you want AI to own. We'll reply within one
+              <p className="max-w-lg text-pretty text-lead text-[var(--color-fg-muted)]">
+                Tell us about the workflow you want AI to own. We&apos;ll reply within one
                 business day with a no-fluff perspective on whether and how we can help.
               </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-x pb-28">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div className="flex flex-col gap-8">
-            <Reveal>
-              <div className="flex flex-col gap-5">
-                <h2 className="font-display text-xl font-semibold tracking-tight">
-                  Reach us directly
-                </h2>
-                <ul className="flex flex-col gap-3">
-                  {channels.map((c) => {
-                    const Icon = c.icon;
-                    return (
-                      <li key={c.label}>
-                        <a
-                          href={c.href}
-                          target={c.label === "WhatsApp" ? "_blank" : undefined}
-                          rel={c.label === "WhatsApp" ? "noopener noreferrer" : undefined}
-                          className="group flex items-center gap-4 card-surface p-4"
-                        >
-                          <span className="inline-flex size-10 items-center justify-center border-[1.5px] border-[var(--color-brand)] text-[var(--color-brand)]">
-                            <Icon className="size-4" />
-                          </span>
-                          <div className="flex flex-col">
-                            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
-                              {c.label}
-                            </span>
-                            <span className="text-sm text-[var(--color-fg)] group-hover:text-[var(--color-brand)]">
-                              {c.value}
-                            </span>
-                          </div>
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.05}>
-              <div className="flex flex-col gap-4 card-surface p-6">
-                <h2 className="font-display text-base font-semibold tracking-tight">
-                  Find us online
-                </h2>
-                <SocialLinks />
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <div className="flex flex-col gap-3 border-[1.5px] border-[var(--color-border)] bg-[var(--color-bg-elev)] p-6 text-sm text-[var(--color-fg-muted)]">
-                <div className="flex items-center gap-3">
-                  <MapPin className="size-4 text-[var(--color-brand-strong)]" />
-                  <span>{site.founder.location}</span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Clock className="size-4 text-[var(--color-brand-strong)]" />
-                  <span>Replies within 1 business day</span>
-                </div>
-              </div>
-            </Reveal>
+            </div>
+            <div className="hidden lg:block">
+              <Channels />
+            </div>
           </div>
 
-          <Reveal delay={0.05}>
-            <div className="card-surface p-7 md:p-10">
+          <Reveal priority delay={0.1}>
+            <div className="sheet border-2 border-[var(--color-border)] p-6 shadow-[8px_8px_0_var(--color-brand)] md:p-10">
               <div className="mb-7 flex flex-col gap-1">
-                <h2 className="font-display text-xl font-semibold tracking-tight">
-                  Tell us about your project
-                </h2>
-                <p className="text-sm text-[var(--color-fg-muted)]">
+                <h2 className="font-display text-title-3 font-bold">Tell us about your project</h2>
+                <p className="text-callout text-[var(--color-fg-muted)]">
                   The more context, the sharper the first reply.
                 </p>
               </div>
               <ContactForm />
             </div>
           </Reveal>
+
+          <div className="lg:hidden">
+            <Channels />
+          </div>
         </div>
       </section>
     </>
+  );
+}
+
+function Channels() {
+  return (
+    <div className="flex flex-col gap-8">
+      <ul className="border-t-2 border-[var(--color-border)]" aria-label="Reach us directly">
+        {channels.map((c) => {
+          const Icon = c.icon;
+          return (
+            <li key={c.label} className="border-b border-[var(--color-fg)]/30">
+              <a
+                href={c.href}
+                target={c.label === "WhatsApp" ? "_blank" : undefined}
+                rel={c.label === "WhatsApp" ? "noopener noreferrer" : undefined}
+                className="group flex min-h-14 items-center gap-4"
+              >
+                <Icon aria-hidden className="size-5 shrink-0" />
+                <span className="eyebrow sr-only shrink-0 text-[var(--color-fg-muted)] min-[360px]:not-sr-only min-[360px]:w-20">{c.label}</span>
+                <span className="text-body font-semibold underline-offset-4 group-hover:underline">{c.value}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <ul className="flex flex-col gap-2 text-callout text-[var(--color-fg-muted)]">
+        <li className="flex items-center gap-3"><MapPin aria-hidden className="size-4" /> {site.founder.location}</li>
+        <li className="flex items-center gap-3"><Clock aria-hidden className="size-4" /> Replies within 1 business day</li>
+      </ul>
+      <SocialLinks />
+    </div>
   );
 }

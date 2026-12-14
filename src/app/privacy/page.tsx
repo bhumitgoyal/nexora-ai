@@ -179,7 +179,7 @@ export default function PrivacyPage() {
           <div className="border-t border-[var(--color-border)] pt-8">
             <Link
               href="/terms"
-              className="text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-brand)] transition-colors"
+              className="inline-flex min-h-11 items-center text-callout text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-brand)]"
             >
               View Terms of Service →
             </Link>

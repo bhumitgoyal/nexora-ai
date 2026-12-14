@@ -157,7 +157,7 @@ function StackedProcess({ className = "pin:hidden" }: { className?: string }) {
         <div className="grid grid-cols-1 md:grid-cols-2">
           {processSteps.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.08}>
-              <div className="relative flex h-full flex-col -mb-px -mr-px border border-[var(--color-border)] p-6 transition-colors hover:bg-[var(--color-bg-elev)]">
+              <div className="relative flex h-full flex-col -mb-px -mr-px sheet border-2 border-[var(--color-border)] p-6">
                 <div className="mb-4 flex items-start justify-between">
                   <span className="font-mono text-4xl font-bold leading-none text-[var(--color-brand)]">
                     {step.number}
@@ -184,7 +184,7 @@ function StackedProcess({ className = "pin:hidden" }: { className?: string }) {
 export function ProcessSnapshot() {
   // CSS decides which one shows (the `pin` variant) — no post-hydration swap.
   return (
-    <section className="section-y relative border-t border-[var(--color-border)] pin:py-0">
+    <section className="band-sand section-y relative pin:py-0">
       <PinnedProcess />
       <StackedProcess />
     </section>

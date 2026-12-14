@@ -16,7 +16,7 @@ const outcomeLabel: Record<string, string> = {
 
 export function Footer() {
   return (
-    <footer className="relative mt-20 border-t-2 border-[var(--color-border)] bg-[var(--color-bg-elev)]">
+    <footer className="relative border-t-2 border-[var(--color-border)] bg-[var(--color-bg-elev)]">
       <div className="container-x py-16">
         <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
           <div className="col-span-2 flex flex-col gap-5 lg:col-span-1">

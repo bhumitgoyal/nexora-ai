@@ -5,14 +5,14 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { site } from "@/content/site";
 
 const socials = [
-  { label: "LinkedIn", href: site.socials.linkedin, icon: Linkedin, handle: "@bhumitgoyal" },
-  { label: "GitHub", href: site.socials.github, icon: Github, handle: "@bhumitgoyal" },
-  { label: "Instagram", href: site.socials.instagram, icon: Instagram, handle: "@bhumitgoyal" },
+  { label: "LinkedIn", href: site.socials.linkedin, icon: Linkedin },
+  { label: "GitHub", href: site.socials.github, icon: Github },
+  { label: "Instagram", href: site.socials.instagram, icon: Instagram },
 ];
 
 export function SocialLinks() {
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul className="flex flex-wrap gap-x-6">
       {socials.map((s) => {
         const Icon = s.icon;
         return (
@@ -23,16 +23,15 @@ export function SocialLinks() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 text-sm text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
+                  className="group inline-flex min-h-11 items-center gap-2.5 text-callout underline-offset-4 hover:underline text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]"
                 >
                   <Icon className="size-4" />
                   <span>{s.label}</span>
-                  <span className="font-mono text-xs text-[var(--color-fg-subtle)]">{s.handle}</span>
                 </a>
               </TooltipTrigger>
               <TooltipContent
-                side="right"
-                className="rounded-none border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1.5 text-xs font-medium text-[var(--color-fg)] shadow-[2px_2px_0_var(--color-brand)]"
+                side="top"
+                className="sheet rounded-none border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1.5 text-xs font-medium text-[var(--color-fg)] shadow-[2px_2px_0_var(--color-brand)]"
               >
                 Visit {s.label}
               </TooltipContent>

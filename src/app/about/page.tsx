@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { AboutPageJsonLd } from "@/components/seo/schemas";
 import { pageMetadata } from "@/lib/seo";
-import Image from "next/image";
 import { Mail, Phone } from "lucide-react";
 import { Linkedin, Github, Instagram } from "@/components/shared/brand-icons";
 import { site } from "@/content/site";
 import { principles, aboutStats } from "@/content/techStack";
 import { Reveal } from "@/components/shared/Reveal";
+import { PageHero } from "@/components/shared/PageHero";
+import { Proof } from "@/components/work/Proof";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { CountUp } from "@/components/shared/CountUp";
 import { GlowButton } from "@/components/shared/GlowButton";
@@ -23,103 +24,61 @@ export default function AboutPage() {
   return (
     <>
       <AboutPageJsonLd />
-      <section className="section-y relative isolate overflow-hidden ">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-
-        <div className="container-x relative z-10">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
-            <div className="flex flex-col gap-6">
-              <Reveal priority>
-                <span className="eyebrow inline-flex w-fit items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1 text-[var(--color-fg-muted)]">
-                  <span className="size-1.5 bg-[var(--color-brand)]" />
-                  About Nuvero
-                </span>
-              </Reveal>
-              <Reveal priority delay={0.05}>
-                <h1 className="text-balance font-display font-semibold text-title-1">
-                  We build the <span className="text-[var(--color-brand)]">AI infrastructure</span> businesses run on.
-                </h1>
-              </Reveal>
-              <Reveal priority delay={0.1}>
-                <p className="max-w-2xl text-pretty text-base leading-relaxed text-[var(--color-fg-muted)] md:text-lg">
-                  Nuvero AI was founded on a simple belief: businesses don't need another
-                  AI product or another vendor. They need an intelligence layer underneath
-                  their operations: agents that know the work, systems that run it, and
-                  a small senior team that builds that layer end-to-end. That's what we do.
-                </p>
-              </Reveal>
-              <Reveal priority delay={0.15}>
-                <div className="flex flex-wrap gap-3 pt-3">
-                  <GlowButton href="/contact" size="md" withArrow>
-                    Work with us
-                  </GlowButton>
-                  <GlowButton href="/work" size="md" variant="secondary">
-                    See the work
-                  </GlowButton>
-                </div>
-              </Reveal>
+      <PageHero
+        tone="red"
+        eyebrow="About Nuvero"
+        size="title"
+        lines={["We build the", "AI infrastructure", "businesses run on."]}
+        subtitle="Nuvero AI was founded on a simple belief: businesses don't need another AI product or another vendor. They need an intelligence layer underneath their operations: agents that know the work, systems that run it, and a small senior team that builds that layer end-to-end. That's what we do."
+        aside={
+          <div className="relative mx-auto w-full max-w-sm pb-16 lg:max-w-md">
+            <Proof
+              shot={{ src: "/bhumit.webp", alt: "Bhumit Goyal, founder of Nuvero AI", portrait: true }}
+              label={`${site.founder.name} · Founder, Principal AI Engineer`}
+              rotate={2.5}
+              drift={18}
+              priority
+              sizes="(min-width: 1024px) 30vw, 85vw"
+            />
+            <div className="sheet absolute -bottom-2 left-0 flex items-center gap-2 border-2 border-[var(--color-border)] p-2 md:-left-8">
+              <SocialPill href={site.socials.linkedin} label="LinkedIn">
+                <Linkedin className="size-4" />
+              </SocialPill>
+              <SocialPill href={site.socials.github} label="GitHub">
+                <Github className="size-4" />
+              </SocialPill>
+              <SocialPill href={site.socials.instagram} label="Instagram">
+                <Instagram className="size-4" />
+              </SocialPill>
             </div>
-
-            <Reveal priority delay={0.2}>
-              {/* personnel file */}
-              <div className="relative mx-auto w-full max-w-sm border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] shadow-[6px_6px_0_var(--color-brand)]">
-                <span
-                  aria-hidden
-                  className="eyebrow absolute -right-2 -top-3 rotate-6 border-2 border-[var(--color-brand)] bg-[var(--color-bg)] px-2 py-0.5 font-bold text-[var(--color-brand)]"
-                >
-                  On record
-                </span>
-                <div className="border-b-2 border-[var(--color-border)] px-5 py-2.5">
-                  <span className="eyebrow font-bold text-[var(--color-fg-muted)]">
-                    Nuvero · Personnel file
-                  </span>
-                </div>
-                <div className="flex flex-col items-center gap-5 p-7">
-                  <div className="relative size-32 overflow-hidden border-2 border-[var(--color-border)]">
-                    <Image
-                      src="/bhumit.webp"
-                      alt="Bhumit Goyal, Founder of Nuvero AI"
-                      fill
-                      sizes="128px"
-                      className="object-cover object-top"
-                      priority
-                    />
-                  </div>
-                  <div className="grid w-full grid-cols-2 gap-x-4 gap-y-3 border-t border-[var(--color-border)]/60 pt-5">
-                    <div className="col-span-2">
-                      <p className="eyebrow text-[var(--color-fg-muted)]">Name</p>
-                      <p className="mt-0.5 font-display text-lg font-semibold tracking-tight">{site.founder.name}</p>
-                    </div>
-                    <div>
-                      <p className="eyebrow text-[var(--color-fg-muted)]">Role</p>
-                      <p className="mt-0.5 font-mono text-xs text-[var(--color-fg)]">Founder · Principal AI Engineer</p>
-                    </div>
-                    <div>
-                      <p className="eyebrow text-[var(--color-fg-muted)]">Station</p>
-                      <p className="mt-0.5 font-mono text-xs text-[var(--color-fg)]">{site.founder.location}</p>
-                    </div>
-                  </div>
-                  <div className="flex w-full items-center justify-between border-t border-[var(--color-border)]/60 pt-4">
-                    <span className="eyebrow text-[var(--color-fg-muted)]">
-                      Channels
-                    </span>
-                    <div className="flex gap-2">
-                      <SocialPill href={site.socials.linkedin} label="LinkedIn">
-                        <Linkedin className="size-3.5" />
-                      </SocialPill>
-                      <SocialPill href={site.socials.github} label="GitHub">
-                        <Github className="size-3.5" />
-                      </SocialPill>
-                      <SocialPill href={site.socials.instagram} label="Instagram">
-                        <Instagram className="size-3.5" />
-                      </SocialPill>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
           </div>
-        </div>
+        }
+      >
+        <GlowButton href="/contact" variant="inverse" withArrow>
+          Work with us
+        </GlowButton>
+        <GlowButton href="/work" variant="outline">
+          See the work
+        </GlowButton>
+      </PageHero>
+
+      {/* the numbers, straight under the claim */}
+      <section aria-label="Nuvero in numbers" className="band-ink">
+        <dl className="container-x grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 md:py-16">
+          {aboutStats.map((s) => {
+            const numericMatch = s.metric.match(/[\d.]+/);
+            const numeric = numericMatch ? parseFloat(numericMatch[0]) : 0;
+            const suffix = s.metric.replace(/[\d.]+/, "");
+            return (
+              <div key={s.label} className="flex flex-col-reverse justify-end gap-2 border-t-2 border-[var(--color-border)] pt-4">
+                <dt className="text-callout text-[var(--color-fg-muted)]">{s.label}</dt>
+                <dd className="font-display text-title-1 font-bold">
+                  <CountUp value={numeric} suffix={suffix} decimals={s.metric.includes(".") ? 1 : 0} />
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
       </section>
 
       <section className="section-y container-x ">
@@ -151,14 +110,14 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-3 pt-3">
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="inline-flex items-center gap-2 border-[1.5px] border-[var(--color-border)] bg-[var(--color-bg-elev)] px-4 py-2 text-sm text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)]"
+                  className="inline-flex items-center gap-2 border-[1.5px] border-[var(--color-border)] min-h-11 bg-[var(--color-bg-elev)] px-4 py-2 text-sm text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)]"
                 >
                   <Mail className="size-4 text-[var(--color-accent-ink)]" />
                   {site.contact.email}
                 </a>
                 <a
                   href={`tel:${site.contact.phoneRaw}`}
-                  className="inline-flex items-center gap-2 border-[1.5px] border-[var(--color-border)] bg-[var(--color-bg-elev)] px-4 py-2 text-sm text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)]"
+                  className="inline-flex items-center gap-2 border-[1.5px] border-[var(--color-border)] min-h-11 bg-[var(--color-bg-elev)] px-4 py-2 text-sm text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)]"
                 >
                   <Phone className="size-4 text-[var(--color-accent-ink)]" />
                   {site.contact.phone}
@@ -169,46 +128,22 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y container-x ">
-        <SectionHeader eyebrow="By the numbers" title="A few stats from the last 24 months." />
-        <div className="mt-16 grid grid-cols-2 gap-6 md:grid-cols-4">
-          {aboutStats.map((s, i) => {
-            const numericMatch = s.metric.match(/[\d.]+/);
-            const numeric = numericMatch ? parseFloat(numericMatch[0]) : 0;
-            const suffix = s.metric.replace(/[\d.]+/, "");
-            return (
-              <Reveal key={s.label} delay={i * 0.06}>
-                <div className="flex flex-col gap-2 card-surface p-6 text-center">
-                  <span className="text-[var(--color-brand)] font-display text-4xl font-semibold tracking-tight md:text-5xl">
-                    <CountUp value={numeric} suffix={suffix} decimals={s.metric.includes(".") ? 1 : 0} />
-                  </span>
-                  <span className="text-xs text-[var(--color-fg-muted)]">{s.label}</span>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="section-y container-x ">
-        <SectionHeader
-          eyebrow="What we believe"
-          title="Four principles that shape every engagement."
-        />
-        <div className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {principles.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06}>
-              <div className="flex flex-col gap-3 card-surface p-7">
-                <span className="font-mono text-xs text-[var(--color-accent-ink)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="font-display text-xl font-semibold tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-[var(--color-fg-muted)]">{p.body}</p>
-              </div>
-            </Reveal>
-          ))}
+      <section className="band-sand border-t-2 border-[var(--color-border)]">
+        <div className="container-x section-y">
+          <SectionHeader align="left" eyebrow="What we believe" title="Four principles that shape every engagement." />
+          <ol className="mt-12 border-t-2 border-[var(--color-border)]">
+            {principles.map((p, i) => (
+              <li key={p.title} className="border-b-2 border-[var(--color-border)]">
+                <Reveal>
+                  <div className="grid items-baseline gap-x-10 gap-y-2 py-7 md:grid-cols-[4rem_1fr_1fr] md:py-9">
+                    <span className="eyebrow font-bold">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="font-display text-title-2 font-bold">{p.title}</h3>
+                    <p className="text-body text-[var(--color-fg-muted)]">{p.body}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -232,7 +167,7 @@ function SocialPill({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex size-9 items-center justify-center border-[1.5px] border-[var(--color-border)] text-[var(--color-fg-muted)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
+      className="inline-flex size-11 items-center justify-center border-[1.5px] border-[var(--color-border)] text-[var(--color-fg-muted)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
     >
       {children}
     </a>

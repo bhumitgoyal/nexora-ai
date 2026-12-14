@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, type RefObject } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 
 // Site-wide "pause motion" switch (WCAG 2.2.2): the footer toggle flips it,
 // CSS loops stop via html[data-motion="paused"], and JS loops (tickers,
@@ -32,6 +32,22 @@ function subscribe(l: () => void) {
 
 export function useMotionPaused() {
   return useSyncExternalStore(subscribe, read, () => false);
+}
+
+const REDUCE = "(prefers-reduced-motion: reduce)";
+function subscribeReduced(l: () => void) {
+  const mq = window.matchMedia(REDUCE);
+  mq.addEventListener("change", l);
+  return () => mq.removeEventListener("change", l);
+}
+
+/**
+ * prefers-reduced-motion that matches the server on the first render, then
+ * updates. motion/react's own hook answers immediately on the client, so any
+ * style derived from it is a hydration mismatch for reduced-motion visitors.
+ */
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribeReduced, () => window.matchMedia(REDUCE).matches, () => false);
 }
 
 /** True when decorative, looping motion may run: no reduced-motion, not paused. */

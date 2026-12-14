@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/shared/Reveal";
+import { PageHero } from "@/components/shared/PageHero";
+import { ClosingBand } from "@/components/shared/ClosingBand";
+import { GlowButton } from "@/components/shared/GlowButton";
+import { SplitReveal } from "@/components/fx/SplitReveal";
+import { TONE_CLASS } from "@/lib/tones";
+import { cn } from "@/lib/utils";
 import { sectors, sectorSlug, serviceSlug } from "@/content/sectors";
-import { sectorIcons } from "@/content/sectorIcons";
+import { sectorIcons, sectorTones } from "@/content/sectorIcons";
 
 // This route used to redirect straight to /what-we-offer, which meant nothing
 // linked to it and it had no reason to exist. It is now the hub: the one page
@@ -21,112 +26,83 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <section className="section-y relative isolate overflow-hidden ">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-        <div className="container-x relative z-10">
-          <div className="flex flex-col gap-6">
-            <Reveal priority>
-              <span className="eyebrow inline-flex w-fit items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1 text-[var(--color-fg-muted)]">
-                <span className="size-1.5 bg-[var(--color-brand)]" />
-                Industries
-              </span>
-            </Reveal>
-            <Reveal priority delay={0.05}>
-              <h1 className="max-w-3xl text-balance font-display font-semibold text-title-1">
-                The same layer, built for{" "}
-                <span className="text-[var(--color-brand)]">your industry</span>.
-              </h1>
-            </Reveal>
-            <Reveal priority delay={0.1}>
-              <p className="max-w-2xl text-pretty text-base text-[var(--color-fg-muted)] md:text-lg">
-                Every operation has a different set of workflows worth automating. These are the{" "}
-                {systemCount} systems we build most often, grouped by the industry they were shaped
-                for - each one a real workflow, wired into the tools you already run.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-24 md:pb-28">
-        <div className="container-x">
-          <div className="flex flex-col gap-6">
-            {sectors.map((sector, index) => {
+      <PageHero
+        tone="paper"
+        eyebrow="Industries"
+        size="title"
+        lines={["The same layer,", "built for", "your industry."]}
+        subtitle={`Every operation has a different set of workflows worth automating. These are the ${systemCount} systems we build most often, grouped by the industry they were shaped for. Each one is a real workflow, wired into the tools you already run.`}
+        aside={
+          <nav aria-label="Jump to an industry" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
+            {sectors.map((sector, i) => {
               const Icon = sectorIcons[sector.id];
-              const slug = sectorSlug(sector);
-
               return (
-                <Reveal key={sector.id} delay={index * 0.05}>
-                  <article className="border-2 border-[var(--color-border)] bg-[var(--color-bg)] p-6 shadow-[6px_6px_0_var(--color-border)] md:p-8">
-                    <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-                      <div className="max-w-2xl">
-                        <div className="flex items-center gap-3">
-                          {Icon ? (
-                            <span className="grid size-9 shrink-0 place-items-center border border-[var(--color-border)] bg-[var(--color-bg-elev)]">
-                              <Icon className="size-4 text-[var(--color-brand)]" />
-                            </span>
-                          ) : null}
-                          <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--color-fg)] md:text-3xl">
-                            <Link
-                              href={`/industries/${slug}`}
-                              className="transition-colors hover:text-[var(--color-brand)]"
-                            >
-                              {sector.label}
-                            </Link>
-                          </h2>
-                        </div>
-                        <p className="mt-4 text-pretty text-sm leading-relaxed text-[var(--color-fg-muted)] md:text-base">
-                          {sector.description}
-                        </p>
-                      </div>
-
-                      <Link
-                        href={`/industries/${slug}`}
-                        className="eyebrow inline-flex w-fit shrink-0 items-center gap-1.5 border-2 border-[var(--color-border)] px-4 py-2 text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
-                      >
-                        All {sector.services.length} systems
-                        <ArrowUpRight className="size-3.5" />
-                      </Link>
-                    </div>
-
-                    <ul className="mt-7 grid gap-x-6 gap-y-1 border-t border-[var(--color-border)] pt-5 sm:grid-cols-2 lg:grid-cols-3">
-                      {sector.services.map((service) => (
-                        <li key={service.name}>
-                          <Link
-                            href={`/industries/${slug}/${serviceSlug(service)}`}
-                            className="group flex items-start gap-2.5 py-2 text-sm text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-brand)]"
-                          >
-                            <span className="mt-1.5 size-1.5 shrink-0 bg-[var(--color-border)] transition-colors group-hover:bg-[var(--color-brand)]" />
-                            {service.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </Reveal>
+                <a
+                  key={sector.id}
+                  href={`#${sectorSlug(sector)}`}
+                  className={cn(
+                    "press flex min-h-28 flex-col justify-between gap-4 border-2 border-[var(--ink)] p-4 shadow-[var(--shadow-hard-sm)] md:min-h-36",
+                    i === sectors.length - 1 && "col-span-2 sm:col-span-1 lg:col-span-2",
+                    TONE_CLASS[sectorTones[sector.id]],
+                  )}
+                >
+                  {Icon ? <Icon aria-hidden strokeWidth={1.25} className="size-8 md:size-10" /> : null}
+                  <span className="font-display text-title-3 font-bold">{sector.label.replace("-", "\u2011")}</span>
+                </a>
               );
             })}
-          </div>
+          </nav>
+        }
+      />
 
-          <Reveal>
-            <div className="mt-16 border-2 border-[var(--color-brand)] bg-[var(--color-brand)]/[0.03] p-8">
-              <p className="font-display text-xl font-semibold tracking-tight text-[var(--color-fg)]">
-                Not sure which of these your operation needs?
-              </p>
-              <p className="mt-2 max-w-2xl text-sm text-[var(--color-fg-muted)]">
-                A systems audit maps your workflows against the ones above and tells you which
-                system to build first, and which to leave alone.
-              </p>
-              <Link
-                href="/#automation-audit"
-                className="mt-5 inline-flex items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]"
-              >
-                Request a systems audit
-              </Link>
+      {sectors.map((sector) => {
+        const Icon = sectorIcons[sector.id];
+        const slug = sectorSlug(sector);
+        return (
+          <section
+            key={sector.id}
+            id={slug}
+            className={cn("relative isolate scroll-mt-16 overflow-hidden border-b-2 border-[var(--ink)]", TONE_CLASS[sectorTones[sector.id]])}
+          >
+            {/* the industry's mark, printed oversized and running off the sheet */}
+            {Icon ? <Icon aria-hidden strokeWidth={0.6} className="absolute -bottom-16 -right-16 -z-10 size-72 opacity-[0.13] md:-right-10 md:size-[30rem]" /> : null}
+            <div className="container-x section-y grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+              <div className="flex flex-col items-start gap-6">
+                <SplitReveal>
+                  <h2 className="font-display text-title-1 font-bold leading-[1.12]!">
+                    <Link href={`/industries/${slug}`} className="underline-offset-8 hover:underline">{sector.label}</Link>
+                  </h2>
+                </SplitReveal>
+                <p className="max-w-lg text-pretty text-lead text-[var(--color-fg-muted)]">{sector.description}</p>
+                <GlowButton href={`/industries/${slug}`} variant="outline" withArrow>
+                  All {sector.services.length} systems
+                </GlowButton>
+              </div>
+              <ul className="border-t-2 border-[var(--color-border)]">
+                {sector.services.map((service) => (
+                  <li key={service.name} className="border-b border-[var(--color-border)]">
+                    <Link
+                      href={`/industries/${slug}/${serviceSlug(service)}`}
+                      className="group flex min-h-14 items-center justify-between gap-4 py-2 text-body font-semibold"
+                    >
+                      <span className="underline-offset-4 group-hover:underline">{service.name}</span>
+                      <ArrowUpRight aria-hidden className="size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          </section>
+        );
+      })}
+
+      <ClosingBand
+        tone="sand"
+        title="Not sure which of these your operation needs?"
+        body="A systems audit maps your workflows against the ones above and tells you which system to build first, and which to leave alone."
+        href="/#automation-audit"
+        cta="Request a systems audit"
+      />
     </>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useReducedMotion } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useReducedMotion } from "@/hooks/useMotionPreference";
 import { processSteps } from "@/content/process";
 import { Reveal } from "@/components/shared/Reveal";
 
@@ -18,7 +19,7 @@ export function BuildSheet() {
   const thread = useSpring(scrollYProgress, { stiffness: 140, damping: 28 });
 
   return (
-    <section className="container-x pb-24 md:pb-32">
+    <section className="container-x section-y">
       {/* traveler header */}
       <Reveal>
         <div className="mx-auto flex max-w-3xl items-center justify-between border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] px-4 py-2.5 md:px-6">
@@ -47,7 +48,7 @@ export function BuildSheet() {
         <ol ref={listRef} className="flex flex-col gap-8 pt-10 md:gap-10">
           {processSteps.map((step, i) => (
             <Reveal key={step.number} delay={i * 0.05}>
-              <li className="relative pl-12 md:pl-16">
+              <li id={`phase-${step.number}`} className="relative scroll-mt-28 pl-12 md:pl-16">
                 {/* punched eyelet */}
                 <span className="absolute left-0 top-6 flex size-8 items-center justify-center border-2 border-[var(--color-border)] bg-[var(--color-bg)] md:size-10">
                   <motion.span

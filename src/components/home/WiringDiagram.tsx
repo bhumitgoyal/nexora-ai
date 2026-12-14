@@ -60,6 +60,8 @@ export function WiringDiagram() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 grid-bg opacity-50" />
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="The wiring"
           title="Wired into the tools you already run."
           subtitle="No new dashboard. The work happens where it already lives."

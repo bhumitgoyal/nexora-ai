@@ -33,7 +33,13 @@ import {
   Boxes,
   ExternalLink,
 } from "lucide-react";
+import { PageHero } from "@/components/shared/PageHero";
+import { ClosingBand } from "@/components/shared/ClosingBand";
+import { GlowButton } from "@/components/shared/GlowButton";
 import { Reveal } from "@/components/shared/Reveal";
+import { Proof } from "@/components/work/Proof";
+import { TONE_CLASS, type Tone } from "@/lib/tones";
+import { cn } from "@/lib/utils";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { InfrastructureViews } from "./InfrastructureViews";
@@ -44,6 +50,9 @@ type SolvedItem = {
   icon?: LucideIcon;
   isNew?: boolean;
 };
+
+// the running order of colour down the industry view
+const SECTION_TONES: Tone[] = ["paper", "sand", "ink"];
 
 const sections = [
   {
@@ -189,47 +198,26 @@ const industryJumpIcons: Record<string, LucideIcon> = {
 export function WhatWeOfferContent() {
   return (
     <>
-      <section className="section-y relative">
-        <div className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-        <div className="container-x">
-          <Reveal priority>
-            <span className="eyebrow inline-flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1.5 text-[var(--color-fg-muted)]">
-              <span className="size-1.5 bg-[var(--color-brand)]" />
-              The infrastructure
-            </span>
-          </Reveal>
-          <Reveal priority delay={0.05}>
-            <h1 className="mt-6 max-w-4xl text-balance font-display text-title-1 font-semibold">
-              AI infrastructure, shaped to{" "}
-              <span className="text-[var(--color-brand)]">your</span> operation.
-            </h1>
-          </Reveal>
-          <Reveal priority delay={0.1}>
-            <p className="mt-5 max-w-2xl text-pretty text-lead text-[var(--color-fg-muted)]">
-              We don&apos;t sell tools off a shelf. We go deep on your industry, map how the work
-              actually flows, and build the intelligence layer that absorbs it: agents that
-              know your workflows, your systems, and your edge cases.
-            </p>
-          </Reveal>
-          <Reveal priority delay={0.15}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-brand-strong)]"
-              >
-                {site.cta.primary} <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 border-2 border-[var(--color-border)] px-6 py-3 text-sm font-semibold text-[var(--color-fg)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
-              >
-                {site.cta.secondary}
-              </Link>
-            </div>
-          </Reveal>
-
-        </div>
-      </section>
+      <PageHero
+        tone="ink"
+        eyebrow="The infrastructure"
+        size="title"
+        lines={["AI infrastructure,", "shaped to your", "operation."]}
+        subtitle="We don't sell tools off a shelf. We go deep on your industry, map how the work actually flows, and build the intelligence layer that absorbs it: agents that know your workflows, your systems, and your edge cases."
+        aside={
+          <div className="relative pb-10 lg:-mr-24">
+            <Proof shot={{ src: "/demos/nuvero-outreach.webp", alt: "Nuvero outreach engine dashboard on sample data" }} rotate={3} drift={14} priority sizes="(min-width: 1024px) 45vw, 90vw" className="ml-[12%]" />
+            <Proof shot={{ src: "/demos/swg-delivery.webp", alt: "Southwest Gases weekly delivery board on sample data" }} rotate={-4} drift={34} priority sizes="(min-width: 1024px) 28vw, 60vw" className="absolute -bottom-2 left-0 w-[62%]" />
+          </div>
+        }
+      >
+        <GlowButton href="/contact" withArrow>
+          {site.cta.primary}
+        </GlowButton>
+        <GlowButton href="/work" variant="outline">
+          {site.cta.secondary}
+        </GlowButton>
+      </PageHero>
       <InfrastructureViews
         industryJump={<>
           {orderedSections.map((s) => {
@@ -271,22 +259,19 @@ export function WhatWeOfferContent() {
               <section
                 key={section.id}
                 id={section.id}
-                className="section-y scroll-mt-32 border-t border-[var(--color-border)]"
-                style={{ background: idx % 2 === 1 ? "var(--color-bg-elev)" : "var(--color-bg)" }}
+                className={cn("section-y scroll-mt-32 border-b-2 border-[var(--ink)]", TONE_CLASS[SECTION_TONES[idx % SECTION_TONES.length]])}
               >
                 <div className="container-x">
                   <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24">
                     <Reveal>
                       <div className="flex flex-col gap-6">
                         <div className="flex items-center gap-3">
-                          <span className="inline-flex size-10 items-center justify-center border-2 border-[var(--color-brand)] text-[var(--color-brand)]">
-                            <Icon className="size-5" />
-                          </span>
-                          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
+                          <Icon aria-hidden strokeWidth={1.5} className="size-9" />
+                          <span className="eyebrow">
                             {section.eyebrow}
                           </span>
                         </div>
-                        <h2 className="font-display text-title-2 font-semibold">
+                        <h2 className="text-balance font-display text-title-1 font-bold leading-[1.12]!">
                           {section.headline}
                         </h2>
                         <p className="text-lead text-[var(--color-fg-muted)]">
@@ -294,7 +279,7 @@ export function WhatWeOfferContent() {
                         </p>
                         <details className="group border-t border-[var(--color-border)] pt-2">
                           <summary className="eyebrow flex min-h-11 cursor-pointer list-none items-center gap-2 font-bold text-[var(--color-fg)] [&::-webkit-details-marker]:hidden">
-                            <span aria-hidden className="inline-block text-base text-[var(--color-brand)] transition-transform group-open:rotate-45">+</span>
+                            <span aria-hidden className="inline-block text-base transition-transform group-open:rotate-45">+</span>
                             Pain points we fix ({section.painPoints.length})
                           </summary>
                           <ul className="mt-2 flex flex-col gap-2.5">
@@ -318,7 +303,7 @@ export function WhatWeOfferContent() {
                     </Reveal>
 
                     <Reveal delay={0.08}>
-                      <div className="overflow-hidden border border-[var(--color-border)]">
+                      <div className="sheet overflow-hidden border-2 border-[var(--color-border)] shadow-[var(--shadow-hard-brand)]">
                         <div className="border-b border-[var(--color-border)] bg-[var(--color-bg-elev)] px-5 py-3">
                           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
                             Problems already solved
@@ -343,7 +328,7 @@ export function WhatWeOfferContent() {
                       </div>
                       {ctaItem && (
                         <Link href="/contact" className="mt-3 block">
-                          <div className="group flex items-start gap-4 border-2 border-dashed border-[var(--color-brand)] p-6 transition duration-200 hover:bg-[var(--color-brand)]">
+                          <div className="sheet group flex items-start gap-4 border-2 border-dashed border-[var(--color-brand)] p-6 transition duration-200 hover:bg-[var(--color-brand)]">
                             <Sparkles className="mt-0.5 size-5 shrink-0 text-[var(--color-brand)] transition-colors group-hover:text-white" />
                             <div className="flex flex-col gap-1">
                               <span className="font-display text-lg font-semibold tracking-tight text-[var(--color-brand)] transition-colors group-hover:text-white">
@@ -438,29 +423,13 @@ export function WhatWeOfferContent() {
         </section>
         }
       />
-        <section className="section-y">
-          <div className="container-x">
-            <Reveal>
-              <div className="flex flex-col items-center gap-6 border-2 border-dashed border-[var(--color-border)] bg-[var(--color-bg-elev)] p-10 text-center md:p-16">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
-                  Don&apos;t see your workflow here?
-                </p>
-                <h2 className="font-display text-3xl font-semibold tracking-tight md:text-5xl">
-                  If it&apos;s manual, it&apos;s <span className="text-[var(--color-brand)]">automatable.</span>
-                </h2>
-                <p className="max-w-xl text-base text-[var(--color-fg-muted)]">
-                  There is no fixed catalogue. We design the agents and orchestration around your exact operation. Whatever the workflow, the infrastructure gets built for it.
-                </p>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-7 py-3.5 text-base font-semibold text-white transition hover:bg-[var(--color-brand-strong)]"
-                >
-                  {site.cta.primary} <ArrowRight className="size-4" />
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </section>
+      <ClosingBand
+        eyebrow="Don't see your workflow here?"
+        title="If it's manual, it's automatable."
+        body="There is no fixed catalogue. We design the agents and orchestration around your exact operation. Whatever the workflow, the infrastructure gets built for it."
+        href="/contact"
+        cta={site.cta.primary}
+      />
     </>
   );
 }

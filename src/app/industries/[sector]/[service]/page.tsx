@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { pageMetadata, fitTitle, fitDescription } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/shared/Reveal";
+import { ArrowUpRight } from "lucide-react";
+import { PageHero } from "@/components/shared/PageHero";
+import { ClosingBand } from "@/components/shared/ClosingBand";
+import { sectorTones } from "@/content/sectorIcons";
 import { site } from "@/content/site";
 import {
   getSectorBySlug,
@@ -98,130 +100,73 @@ export default async function ServicePage({ params }: { params: Params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
       />
 
-      <article className="py-20 md:py-24">
-        <div className="container-x">
-          {/* ── Header ─────────────────────────────────────────────── */}
-          <div className="mx-auto max-w-3xl">
-            <Reveal priority>
-              <Link
-                href={`/industries/${sectorParam}`}
-                className="eyebrow inline-flex w-fit items-center gap-1.5 text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-brand)]"
-              >
-                <ArrowLeft className="size-3.5" />
-                {sector.label}
-              </Link>
-            </Reveal>
+      <article>
+        <PageHero
+          tone={sectorTones[sector.id]}
+          eyebrow={`Built for ${sector.label}`}
+          size="title"
+          back={{ href: `/industries/${sectorParam}`, label: sector.label }}
+          lines={[`${service.name} for ${sector.label}`]}
+          subtitle={service.tagline}
+          aside={
+            service.stat ? (
+              <p className="border-y-2 border-[var(--color-border)] py-8 text-balance font-display text-title-1 font-bold leading-[1.12]!">{service.stat}</p>
+            ) : null
+          }
+        />
 
-            <h1 className="mt-8 text-balance font-display text-title-1 font-semibold text-[var(--color-fg)]">
-              {service.name} for{" "}
-              <span className="text-[var(--color-brand)]">{sector.label}</span>
-            </h1>
+        <section className="container-x section-y grid gap-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <h2 className="font-display text-title-2 font-bold">How it works</h2>
+          <p className="max-w-[65ch] text-pretty text-lead text-[var(--color-fg)]">{service.how}</p>
+        </section>
 
-            <p className="mt-5 text-pretty text-lg leading-relaxed text-[var(--color-fg-muted)] md:text-xl">
-              {service.tagline}
-            </p>
-
-            {service.stat ? (
-              <span className="eyebrow mt-6 inline-flex w-fit items-center gap-2 border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1.5 text-[var(--color-fg)]">
-                <span className="size-1.5 bg-[var(--color-brand)]" />
-                {service.stat}
-              </span>
-            ) : null}
-
-            <div className="mt-8 h-0.5 w-full bg-[var(--color-border)]" />
-          </div>
-
-          {/* ── How it works ───────────────────────────────────────── */}
-          <div className="mx-auto mt-10 max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--color-fg)] md:text-3xl">
-              How it works
-            </h2>
-            <p className="mt-4 text-pretty text-base leading-relaxed text-[var(--color-fg-muted)] md:text-lg">
-              {service.how}
-            </p>
-          </div>
-
-          {/* ── The workflow ───────────────────────────────────────── */}
-          <div className="mx-auto mt-14 max-w-3xl">
-            <h2 className="font-display text-2xl font-semibold tracking-tight text-[var(--color-fg)] md:text-3xl">
-              The workflow
-            </h2>
-            <p className="mt-3 text-sm text-[var(--color-fg-muted)]">
+        <section className="band-sand border-t-2 border-[var(--color-border)]">
+          <div className="container-x section-y">
+            <h2 className="font-display text-title-2 font-bold">The workflow</h2>
+            <p className="mt-3 max-w-xl text-body text-[var(--color-fg-muted)]">
               Every step below runs unattended. Your team is involved only where the system is
               designed to hand off.
             </p>
-
-            <ol className="mt-7 flex flex-col">
+            <ol className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {service.steps.map((step, index) => (
-                <li key={step.name} className="flex gap-4">
-                  {/* rail: index marker + connector */}
-                  <div className="flex flex-col items-center">
-                    <span className="grid size-9 shrink-0 place-items-center border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] font-mono text-[11px] font-semibold text-[var(--color-brand)]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {index < service.steps.length - 1 ? (
-                      <span aria-hidden className="w-0.5 flex-1 bg-[var(--color-border)]" />
-                    ) : null}
-                  </div>
-
-                  <div className={index < service.steps.length - 1 ? "pb-7" : ""}>
-                    <p className="font-display text-base font-semibold tracking-tight text-[var(--color-fg)]">
-                      {step.name}
-                    </p>
-                    <p className="eyebrow mt-0.5 text-[var(--color-fg-muted)]">
-                      {step.sub}
-                    </p>
+                <li key={step.name} className="flex gap-5 border-t-2 border-[var(--color-border)] py-6">
+                  <span className="font-display text-title-1 font-bold leading-none tabular-nums">{index + 1}</span>
+                  <div>
+                    <p className="font-display text-title-3 font-bold">{step.name}</p>
+                    <p className="mt-1 text-callout text-[var(--color-fg-muted)]">{step.sub}</p>
                   </div>
                 </li>
               ))}
             </ol>
           </div>
+        </section>
 
-          {/* ── CTA ────────────────────────────────────────────────── */}
-          <div className="mx-auto mt-16 max-w-3xl border-2 border-[var(--color-brand)] bg-[var(--color-brand)]/[0.03] p-8">
-            <p className="font-display text-xl font-semibold tracking-tight text-[var(--color-fg)]">
-              Want this running on your stack?
-            </p>
-            <p className="mt-2 text-sm text-[var(--color-fg-muted)]">
-              A systems audit maps this against how your {sector.label.toLowerCase()} operation
-              actually works, and scopes it as a fixed piece of work.
-            </p>
-            <Link
-              href="/#automation-audit"
-              className="mt-5 inline-flex items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]"
-            >
-              Request a systems audit
-            </Link>
-          </div>
-
-          {/* ── Related ────────────────────────────────────────────── */}
-          {related.length > 0 ? (
-            <div className="mx-auto mt-16 max-w-3xl">
-              <h2 className="eyebrow text-[var(--color-fg-muted)]">
-                Also built for {sector.label}
-              </h2>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                {related.map((candidate) => (
+        {related.length > 0 ? (
+          <section className="container-x section-y">
+            <h2 className="font-display text-title-2 font-bold">Also built for {sector.label}</h2>
+            <ul className="mt-8 border-t-2 border-[var(--color-border)]">
+              {related.map((candidate) => (
+                <li key={candidate.name} className="border-b border-[var(--color-border)]">
                   <Link
-                    key={candidate.name}
                     href={`/industries/${sectorSlug(sector)}/${serviceSlug(candidate)}`}
-                    className="group flex items-start justify-between gap-3 border-2 border-[var(--color-border)] bg-[var(--color-bg)] p-5 transition-colors hover:border-[var(--color-brand)]"
+                    className="group grid items-baseline gap-x-10 gap-y-1 py-5 md:grid-cols-[1fr_1.3fr_auto]"
                   >
-                    <div>
-                      <p className="font-display text-base font-semibold tracking-tight text-[var(--color-fg)] transition-colors group-hover:text-[var(--color-brand)]">
-                        {candidate.name}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-fg-muted)]">
-                        {candidate.tagline}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-[var(--color-fg-subtle)] transition-colors group-hover:text-[var(--color-brand)]" />
+                    <span className="font-display text-title-3 font-bold transition-colors group-hover:text-[var(--color-brand)]">{candidate.name}</span>
+                    <span className="text-callout text-[var(--color-fg-muted)]">{candidate.tagline}</span>
+                    <ArrowUpRight aria-hidden className="hidden size-5 md:block" />
                   </Link>
-                ))}
-              </div>
-            </div>
-          ) : null}
-        </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        <ClosingBand
+          title="Want this running on your stack?"
+          body={`A systems audit maps this against how your ${sector.label} operation actually works, and scopes it as a fixed piece of work.`}
+          href="/#automation-audit"
+          cta="Request a systems audit"
+        />
       </article>
     </>
   );

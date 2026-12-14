@@ -30,9 +30,11 @@ const controls = [
 
 export function Governance() {
   return (
-    <section className="section-y border-t border-[var(--color-border)] ">
+    <section className="band-red section-y border-t-2 border-[var(--ink)]">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="Inspection & compliance"
           title="Governance built into every deployment."
           subtitle="Every system ships with these controls. Not as an add-on."
@@ -41,7 +43,7 @@ export function Governance() {
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
           {controls.map((c, i) => (
             <Reveal key={c.ticket} delay={i * 0.08}>
-              <div className="flex h-full flex-col border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] shadow-[5px_5px_0_var(--color-border)]">
+              <div className="sheet flex h-full flex-col border-2 border-[var(--color-border)] shadow-[var(--shadow-hard-lg)]">
                 <div className="flex items-center justify-between border-b-2 border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-2.5">
                   <span className="eyebrow text-[var(--color-fg)]">
                     Ticket {c.ticket}

@@ -147,11 +147,12 @@ export function RoiEstimator() {
   }
 
   return (
-    <section id="automation-audit" className="section-y border-t border-[var(--color-border)]">
+    <section id="automation-audit" className="band-ink section-y scroll-mt-16">
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeader
             align="left"
+            big
             eyebrow="Automation audit & ROI"
             title="How much of your week is already on autopilot?"
             subtitle="Drag the sliders. See where your team's week goes."
@@ -176,7 +177,7 @@ export function RoiEstimator() {
         </div>
 
         <Reveal delay={0.1}>
-          <div className="mt-14 grid grid-cols-1 border border-[var(--color-border)] lg:grid-cols-2">
+          <div className="sheet mt-14 grid grid-cols-1 border-2 border-[var(--color-border)] shadow-[8px_8px_0_var(--color-brand)] lg:grid-cols-2">
             <div className="flex flex-col gap-10 border-b border-[var(--color-border)] p-6 sm:p-8 md:p-12 lg:border-b-0 lg:border-r">
               <SliderRow label="Team size" value={teamSize} min={2} max={100} unit={(v) => `${v} people`} onChange={setTeamSize} />
               <SliderRow label="Repetitive hours per person / week" value={manualHours} min={1} max={20} unit={(v) => `${v}h`} onChange={setManualHours} />

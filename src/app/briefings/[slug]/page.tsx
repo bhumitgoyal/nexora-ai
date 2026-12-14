@@ -5,7 +5,9 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { Reveal } from "@/components/shared/Reveal";
+import { PageHero } from "@/components/shared/PageHero";
+import { ClosingBand } from "@/components/shared/ClosingBand";
+import { briefingTone } from "@/lib/briefingTone";
 import { briefings, getBriefing, type Block } from "@/content/briefings";
 
 export function generateStaticParams() {
@@ -130,41 +132,19 @@ export default async function BriefingPage({ params }: { params: Promise<{ slug:
   if (!b) notFound();
 
   return (
-    <article className="py-20 md:py-28">
+    <article>
       <BriefingJsonLd briefing={b} />
-      <div className="container-x">
-        <div className="mx-auto max-w-3xl">
-          <Reveal priority>
-            <Link
-              href="/briefings"
-              className="eyebrow inline-flex min-h-11 w-fit items-center gap-1.5 text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-brand)]"
-            >
-              <ArrowLeft className="size-3.5" />
-              All briefings
-            </Link>
-          </Reveal>
-
-          <div className="mt-8 flex items-center gap-3">
-            <span className="eyebrow border border-[var(--color-border)] px-2 py-0.5 text-[var(--color-fg-muted)]">
-              {b.category}
-            </span>
-            <span className="eyebrow text-[var(--color-fg-muted)]">
-              By {site.founder.name} · {fmt(b.date)} · {b.readMins} min read
-            </span>
-          </div>
-
-          <h1 className="mt-5 text-balance font-display text-title-1 font-semibold text-[var(--color-fg)]">
-            {b.title}
-          </h1>
-          <p className="mt-5 text-pretty text-lg leading-relaxed text-[var(--color-fg-muted)] md:text-xl">
-            {b.dek}
-          </p>
-
-          <div className="mt-6 h-0.5 w-full bg-[var(--color-border)]" />
-        </div>
-
+      <PageHero
+        tone={briefingTone(b.category)}
+        eyebrow={`${b.category} · ${fmt(b.date)} · ${b.readMins} min read · ${site.founder.name}`}
+        size="title"
+        back={{ href: "/briefings", label: "All briefings" }}
+        lines={[b.title]}
+        subtitle={b.dek}
+      />
+      <div className="container-x section-y">
         {/* wider column so the ledger table can breathe */}
-        <div className="mx-auto mt-10 flex max-w-3xl flex-col gap-6">
+        <div className="mx-auto flex max-w-3xl flex-col gap-6">
           {b.body.map((block, i) => (
             <BlockView
               key={i}
@@ -174,21 +154,14 @@ export default async function BriefingPage({ params }: { params: Promise<{ slug:
           ))}
         </div>
 
-        <div className="mx-auto mt-16 max-w-3xl border-2 border-[var(--color-brand)] bg-[var(--color-brand)]/[0.03] p-8">
-          <p className="font-display text-xl font-semibold tracking-tight text-[var(--color-fg)]">
-            Want this graded for your own stack?
-          </p>
-          <p className="mt-2 text-callout text-[var(--color-fg-muted)]">
-            A systems audit runs your operation against exactly these dimensions and hands you the report.
-          </p>
-          <Link
-            href="/#automation-audit"
-            className="press mt-5 inline-flex min-h-12 items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 text-[15px] font-semibold text-white shadow-[var(--shadow-hard-sm)] transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]"
-          >
-            Run the automation audit
-          </Link>
-        </div>
       </div>
+      <ClosingBand
+        tone={briefingTone(b.category) === "red" ? "ink" : "red"}
+        title="Want this graded for your own stack?"
+        body="A systems audit runs your operation against exactly these dimensions and hands you the report."
+        href="/#automation-audit"
+        cta="Run the automation audit"
+      />
     </article>
   );
 }

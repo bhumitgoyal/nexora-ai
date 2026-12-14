@@ -47,14 +47,15 @@ export function Testimonials() {
   };
 
   const navBtn =
-    "press inline-flex size-12 items-center justify-center border-2 border-[var(--color-border)] bg-[var(--color-bg)] shadow-[var(--shadow-hard-sm)] transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)] disabled:pointer-events-none disabled:opacity-40";
+    "press inline-flex size-12 items-center justify-center border-2 border-[var(--color-border)] transition-colors hover:bg-[var(--color-fg)] hover:text-[var(--color-bg)] disabled:pointer-events-none disabled:opacity-40";
 
   return (
-    <section aria-roledescription="carousel" aria-labelledby="testimonials-title" className="section-y relative border-t border-[var(--color-border)]">
+    <section aria-roledescription="carousel" aria-labelledby="testimonials-title" className="band-red section-y relative overflow-hidden border-t-2 border-[var(--ink)]">
       <div className="container-x flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <SectionHeader
           id="testimonials-title"
           align="left"
+          big
           eyebrow="What clients say"
           title="The kind of feedback that makes us love what we do."
         />
@@ -87,7 +88,7 @@ export function Testimonials() {
               aria-label={`${i + 1} of ${testimonials.length}`}
               className="min-w-0 shrink-0 grow-0 basis-[86%] sm:basis-[62%] lg:basis-[40%]"
             >
-              <figure className="flex h-full flex-col gap-6 border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] p-6 md:p-8">
+              <figure className="sheet flex h-full flex-col gap-6 border-2 border-[var(--color-border)] p-6 md:p-8">
                 <span aria-hidden className="font-display text-5xl leading-none text-[var(--color-brand)]">“</span>
                 <Quote text={t.quote} />
                 <figcaption className="mt-auto flex items-center gap-3 border-t border-[var(--color-border)] pt-4">
@@ -110,7 +111,7 @@ export function Testimonials() {
       <div className="container-x mt-8 flex justify-end">
         <Link
           href="/reviews"
-          className="eyebrow group inline-flex min-h-11 items-center gap-1.5 font-bold text-[var(--color-fg)] transition-colors hover:text-[var(--color-brand)]"
+          className="eyebrow group inline-flex min-h-11 items-center gap-1.5 font-bold text-[var(--color-fg)] underline-offset-4 hover:underline"
         >
           Every review
           <ArrowUpRight aria-hidden className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

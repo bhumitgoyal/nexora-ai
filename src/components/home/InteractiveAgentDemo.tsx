@@ -234,9 +234,11 @@ export function InteractiveAgentDemo() {
   }, []);
 
   return (
-    <section id="interactive-demo" className="border-t-2 border-[var(--color-border)] bg-[var(--color-bg)] py-24 md:py-32">
+    <section id="interactive-demo" className="border-t-2 border-[var(--color-border)] bg-[var(--color-bg)] section-y">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="Interactive System Inspection"
           title="See how our agents think, route, and execute in real time."
           subtitle="Real production calls. Replay one and watch the tool calls fire."

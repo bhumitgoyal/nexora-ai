@@ -8,9 +8,11 @@ import { pricingTiers, pricingPrinciples } from "@/content/pricing";
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="section-y border-t-2 border-[var(--color-border)] bg-[var(--color-bg-elev)]">
+    <section id="pricing" className="section-y border-t-2 border-[var(--color-border)]">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="Engagement models"
           title="Custom fixed scopes. Tailored to your operational stack."
           subtitle="Fixed price, fixed scope, no hourly surprises. You own all the code."

@@ -2,6 +2,7 @@
 
 import { Send, Search } from "lucide-react";
 import { Reveal } from "@/components/shared/Reveal";
+import { Proof } from "@/components/work/Proof";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 
 type System = {
@@ -98,20 +99,28 @@ function SystemCard({ system }: { system: System }) {
 
 export function FromTheWorkshop() {
   return (
-    <section className="section-y border-t border-[var(--color-border)] ">
+    <section className="section-y overflow-clip">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="From the workshop"
           title="We build the infrastructure we run on."
           subtitle="Every system runs inside Nuvero first. These two run us daily."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {systems.map((s, i) => (
-            <Reveal key={s.code} delay={i * 0.08}>
-              <SystemCard system={s} />
-            </Reveal>
-          ))}
+        <div className="mt-14 grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div className="relative pb-12 lg:-ml-24">
+            <Proof shot={{ src: "/demos/nuvero-outreach.webp", alt: "Nuvero outreach engine dashboard on sample data" }} label="Outreach engine · sample data" rotate={-2.5} drift={18} className="mr-[6%]" />
+            <Proof shot={{ src: "/demos/n8n.webp", alt: "Nuvero automation workflow viewer" }} rotate={4} drift={42} sizes="(min-width: 1024px) 28vw, 55vw" className="absolute -bottom-2 right-0 w-[54%]" />
+          </div>
+          <div className="flex flex-col gap-8">
+            {systems.map((s, i) => (
+              <Reveal key={s.code} delay={i * 0.08}>
+                <SystemCard system={s} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

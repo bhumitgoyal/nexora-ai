@@ -15,6 +15,8 @@ type SectionHeaderProps = {
   id?: string;
   /** page hero: reveal with CSS from first paint (it may be the LCP element) */
   priority?: boolean;
+  /** poster size, with a bare eyebrow: for full-width colour bands */
+  big?: boolean;
 };
 
 export function SectionHeader({
@@ -26,19 +28,21 @@ export function SectionHeader({
   as: Heading = "h2",
   id,
   priority = Heading === "h1",
+  big = false,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
         "flex flex-col gap-4",
         align === "center" ? "items-center text-center mx-auto max-w-3xl" : "items-start text-left max-w-3xl",
+        big && "max-w-4xl gap-5",
         className,
       )}
     >
       {eyebrow ? (
         <Reveal priority={priority}>
-          <span className="eyebrow inline-flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1.5 text-[var(--color-fg-muted)]">
-            <span aria-hidden className="size-1.5 bg-[var(--color-brand)]" />
+          <span className={big ? "eyebrow text-[var(--color-fg)]" : "eyebrow inline-flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1.5 text-[var(--color-fg-muted)]"}>
+            {big ? null : <span aria-hidden className="size-1.5 bg-[var(--color-brand)]" />}
             {eyebrow}
           </span>
         </Reveal>
@@ -52,7 +56,10 @@ export function SectionHeader({
       ) : (
         // below the fold: SplitText line masks, staggered per line
         <SplitReveal delay={0.05}>
-          <Heading id={id} className={cn("text-balance font-semibold", Heading === "h1" ? "text-title-1" : "text-title-2")}>
+          <Heading
+            id={id}
+            className={big ? "text-balance font-display text-title-1 font-bold leading-[1.12]!" : cn("text-balance font-semibold", Heading === "h1" ? "text-title-1" : "text-title-2")}
+          >
             {title}
           </Heading>
         </SplitReveal>

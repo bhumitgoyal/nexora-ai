@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
+import { useReducedMotion } from "@/hooks/useMotionPreference";
 import type { CSSProperties, ReactNode } from "react";
 import { EASE } from "@/lib/motion";
 

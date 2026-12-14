@@ -3,10 +3,12 @@ import { pageMetadata, fitTitle, fitDescription } from "@/lib/seo";
 import { SectorJsonLd } from "@/components/seo/schemas";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { PageHero } from "@/components/shared/PageHero";
+import { ClosingBand } from "@/components/shared/ClosingBand";
 import { Reveal } from "@/components/shared/Reveal";
 import { getSectorBySlug, sectorPaths, sectorSlug, serviceSlug } from "@/content/sectors";
-import { sectorIcons } from "@/content/sectorIcons";
+import { sectorIcons, sectorTones } from "@/content/sectorIcons";
 
 export function generateStaticParams() {
   return sectorPaths;
@@ -49,96 +51,47 @@ export default async function SectorPage({ params }: { params: Promise<{ sector:
   return (
     <>
       <SectorJsonLd sector={sector} />
-      <section className="section-y relative isolate overflow-hidden ">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-        <div className="container-x relative z-10">
-          <Reveal priority>
-            <Link
-              href="/industries"
-              className="eyebrow inline-flex w-fit items-center gap-1.5 text-[var(--color-fg-muted)] transition-colors hover:text-[var(--color-brand)]"
-            >
-              <ArrowLeft className="size-3.5" />
-              All industries
-            </Link>
-          </Reveal>
+      <PageHero
+        tone={sectorTones[sector.id]}
+        eyebrow={`${sector.services.length} systems for this industry`}
+        back={{ href: "/industries", label: "All industries" }}
+        lines={["AI automation for", `${sector.label}.`]}
+        size="title"
+        subtitle={sector.description}
+        aside={Icon ? <Icon aria-hidden strokeWidth={0.7} className="mx-auto hidden size-72 lg:block xl:size-96" /> : null}
+      />
 
-          <div className="mt-8 flex flex-col gap-6">
-            <Reveal priority delay={0.05}>
-              <span className="eyebrow inline-flex w-fit items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1 text-[var(--color-fg-muted)]">
-                {Icon ? <Icon className="size-3 text-[var(--color-brand)]" /> : null}
-                {sector.label}
-              </span>
-            </Reveal>
-            <Reveal priority delay={0.1}>
-              <h1 className="max-w-3xl text-balance font-display font-semibold text-title-1">
-                AI automation for{" "}
-                <span className="text-[var(--color-brand)]">{sector.label}</span>.
-              </h1>
-            </Reveal>
-            <Reveal priority delay={0.15}>
-              <p className="max-w-2xl text-pretty text-base text-[var(--color-fg-muted)] md:text-lg">
-                {sector.description}
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-24 md:pb-28">
-        <div className="container-x">
-          <Reveal>
-            <h2 className="eyebrow text-[var(--color-fg-muted)]">
-              {sector.services.length} systems we build for {sector.label}
-            </h2>
-          </Reveal>
-
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {sector.services.map((service, index) => (
-              <Reveal key={service.name} delay={index * 0.04}>
+      <section className="container-x section-y">
+        <h2 className="sr-only">Systems we build for {sector.label}</h2>
+        <ul className="border-t-2 border-[var(--color-border)]">
+          {sector.services.map((service, index) => (
+            <li key={service.name} className="border-b-2 border-[var(--color-border)]">
+              <Reveal>
                 <Link
                   href={`/industries/${sectorSlug(sector)}/${serviceSlug(service)}`}
-                  className="group flex h-full flex-col border-2 border-[var(--color-border)] bg-[var(--color-bg)] p-6 shadow-[6px_6px_0_var(--color-border)] transition-colors hover:border-[var(--color-brand)]"
+                  className="group grid items-baseline gap-x-10 gap-y-2 py-7 md:grid-cols-[3rem_1.1fr_1fr_auto] md:py-9"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-[var(--color-fg)] transition-colors group-hover:text-[var(--color-brand)]">
-                      {service.name}
-                    </h3>
-                    <ArrowUpRight className="mt-1 size-4 shrink-0 text-[var(--color-fg-subtle)] transition-colors group-hover:text-[var(--color-brand)]" />
+                  <span className="eyebrow font-bold text-[var(--color-brand)]">{String(index + 1).padStart(2, "0")}</span>
+                  <h3 className="font-display text-title-2 font-bold transition-colors group-hover:text-[var(--color-brand)]">{service.name}</h3>
+                  <div className="flex flex-col gap-2">
+                    <p className="text-pretty text-body text-[var(--color-fg-muted)]">{service.tagline}</p>
+                    {service.stat ? <p className="eyebrow font-bold text-[var(--color-fg)]">{service.stat}</p> : null}
                   </div>
-
-                  <p className="mt-3 text-pretty text-sm leading-relaxed text-[var(--color-fg-muted)]">
-                    {service.tagline}
-                  </p>
-
-                  {service.stat ? (
-                    <span className="eyebrow mt-5 inline-flex w-fit items-center border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-2.5 py-1 text-[var(--color-fg)]">
-                      {service.stat}
-                    </span>
-                  ) : null}
+                  <ArrowUpRight aria-hidden className="hidden size-7 self-center transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[var(--color-brand)] md:block" />
                 </Link>
               </Reveal>
-            ))}
-          </div>
-
-          <Reveal>
-            <div className="mt-16 border-2 border-[var(--color-brand)] bg-[var(--color-brand)]/[0.03] p-8">
-              <p className="font-display text-xl font-semibold tracking-tight text-[var(--color-fg)]">
-                Which of these should you build first?
-              </p>
-              <p className="mt-2 max-w-2xl text-sm text-[var(--color-fg-muted)]">
-                A systems audit runs your {sector.label.toLowerCase()} operation against every
-                system on this page and hands you the sequence.
-              </p>
-              <Link
-                href="/#automation-audit"
-                className="mt-5 inline-flex items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]"
-              >
-                Request a systems audit
-              </Link>
-            </div>
-          </Reveal>
-        </div>
+            </li>
+          ))}
+        </ul>
       </section>
+
+      <ClosingBand
+        tone="sand"
+        title="Which of these should you build first?"
+        body={`A systems audit runs your ${sector.label} operation against every system on this page and hands you the sequence.`}
+        href="/#automation-audit"
+        cta="Request a systems audit"
+      />
     </>
   );
 }

@@ -25,7 +25,7 @@ function ServiceConsole({ sector }: { sector: Sector }) {
           <button
             key={s.name}
             onClick={() => setActive(i)}
-            className={`shrink-0 border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
+            className={`min-h-11 shrink-0 border px-3 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
               i === active
                 ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-white"
                 : "border-[var(--color-bg)]/25 text-[var(--color-on-ink-muted)]"
@@ -45,7 +45,7 @@ function ServiceConsole({ sector }: { sector: Sector }) {
               <button
                 key={s.name}
                 onClick={() => setActive(i)}
-                className={`flex w-full items-center justify-between gap-2 border-l-2 px-4 py-3 text-left text-sm transition-colors ${
+                className={`flex w-full flex-col items-start gap-1.5 border-l-2 px-4 py-3 text-left text-sm transition-colors ${
                   isActive
                     ? "border-[var(--color-brand)] bg-[var(--color-bg)]/5 font-semibold text-[var(--color-bg)]"
                     : "border-transparent text-[var(--color-on-ink-muted)] hover:border-[var(--color-bg)]/30 hover:text-[var(--color-bg)]"
@@ -134,6 +134,8 @@ export function ServicesPreview() {
     <section className="section-y relative border-t border-[var(--color-border)] ">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="Outcomes in production"
           title="Results already running, mapped to your workflows."
           subtitle="Proven outcomes, already running. Start from one, or bring your own."
@@ -171,39 +173,6 @@ export function ServicesPreview() {
               </TabsContent>
             ))}
           </Tabs>
-        </Reveal>
-
-        {/* CTA section */}
-        <Reveal delay={0.1}>
-          <div className="mt-10 flex flex-col items-center gap-6 border-2 border-dashed border-[var(--color-border)] bg-[var(--color-bg-elev)] p-8 text-center md:p-12">
-            <div className="flex flex-col gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-fg-subtle)]">
-                Don&apos;t see your workflow here?
-              </p>
-              <h3 className="font-display text-2xl font-semibold tracking-tight md:text-3xl">
-                If it&apos;s manual, it&apos;s{" "}
-                <span className="text-[var(--color-brand)]">automatable.</span>
-              </h3>
-              <p className="mx-auto max-w-xl text-sm text-[var(--color-fg-muted)] md:text-base">
-                There is no fixed catalogue. We design the agents and orchestration around your
-                exact operation. Whatever the workflow, the infrastructure gets built for it.
-              </p>
-            </div>
-            <div className="flex flex-col items-center gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-brand-strong)]"
-              >
-                Book a 30-min call <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                href="/work"
-                className="inline-flex items-center gap-2 border-2 border-[var(--color-border)] px-6 py-3 text-sm font-semibold text-[var(--color-fg)] transition hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
-              >
-                See deployed systems
-              </Link>
-            </div>
-          </div>
         </Reveal>
       </div>
     </section>

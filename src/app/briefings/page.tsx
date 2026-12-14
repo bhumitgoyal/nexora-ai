@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/shared/Reveal";
-import { briefings } from "@/content/briefings";
+import { PageHero } from "@/components/shared/PageHero";
+import { briefingTone } from "@/lib/briefingTone";
+import { TONE_CLASS } from "@/lib/tones";
+import { cn } from "@/lib/utils";
+import { briefings, featuredBriefing } from "@/content/briefings";
 
 export const metadata: Metadata = pageMetadata({
   title: "Intelligence Briefings on AI Infrastructure",
@@ -21,79 +24,50 @@ export default function BriefingsPage() {
 
   return (
     <>
-      <section className="section-y relative isolate overflow-hidden ">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-        <div className="container-x relative z-10">
-          <div className="flex flex-col gap-6">
-            <Reveal priority>
-              <span className="eyebrow inline-flex w-fit items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1 text-[var(--color-fg-muted)]">
-                <span className="size-1.5 bg-[var(--color-brand)]" />
-                Intelligence briefings
-              </span>
-            </Reveal>
-            <Reveal priority delay={0.05}>
-              <h1 className="max-w-3xl text-balance font-display font-semibold text-title-1">
-                Notes from the <span className="text-[var(--color-brand)]">infrastructure</span> layer.
-              </h1>
-            </Reveal>
-            <Reveal priority delay={0.1}>
-              <p className="max-w-2xl text-pretty text-base text-[var(--color-fg-muted)] md:text-lg">
-                Rubrics, field notes, and positions on what it actually takes to run AI in
-                production. Written for the people who have to own the result.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="container-x pb-24 md:pb-32">
-        <div className="border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] shadow-[6px_6px_0_var(--color-border)]">
-          <div className="flex items-center justify-between border-b-2 border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-3">
-            <span className="eyebrow text-[var(--color-fg)]">
-              Briefing log
+      <PageHero
+        tone="sand"
+        eyebrow={`Intelligence briefings · ${sorted.length} entries`}
+        lines={["Notes from", "the infrastructure", "layer."]}
+        size="title"
+        subtitle="Rubrics, field notes, and positions on what it actually takes to run AI in production. Written for the people who have to own the result."
+        aside={
+          /* the flagship, as a printed cover */
+          <Link
+            href={`/briefings/${featuredBriefing.slug}`}
+            className="band-ink group relative mx-auto flex aspect-[4/5] w-full max-w-sm rotate-2 flex-col justify-between border-2 border-[var(--ink)] p-7 shadow-[8px_8px_0_var(--color-brand)] transition-transform duration-300 hover:rotate-0 md:p-9"
+          >
+            <span className="eyebrow flex items-center justify-between gap-4">
+              <span>{featuredBriefing.category}</span>
+              <span>{featuredBriefing.readMins} min read</span>
             </span>
-            <span className="eyebrow text-[var(--color-fg-muted)]">
-              {sorted.length} entries
+            <span className="font-display text-title-2 font-bold">{featuredBriefing.title}</span>
+            <span className="flex items-end justify-between gap-6 border-t-2 border-[var(--color-border)] pt-4">
+              <span className="text-callout text-[var(--color-fg-muted)]">{featuredBriefing.dek}</span>
+              <ArrowUpRight aria-hidden className="size-7 shrink-0 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
             </span>
-          </div>
+          </Link>
+        }
+      />
 
-          <ul className="flex flex-col">
-            {sorted.map((b, i) => (
-              <li key={b.slug} className={i < sorted.length - 1 ? "border-b border-[var(--color-border)]" : ""}>
-                <Link
-                  href={`/briefings/${b.slug}`}
-                  className="group flex flex-col gap-3 px-5 py-6 transition-colors hover:bg-[var(--color-surface)] md:flex-row md:items-center md:gap-6"
-                >
-                  <div className="flex shrink-0 items-center gap-3 md:w-56">
-                    <span className="eyebrow text-[var(--color-fg-muted)]">
-                      {fmt(b.date)}
-                    </span>
-                    <span className="eyebrow border border-[var(--color-border)] px-2 py-0.5 text-[var(--color-fg-muted)]">
-                      {b.category}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1">
-                    <h2 className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-[var(--color-fg)] md:text-xl">
-                      {b.title}
-                      {b.featured ? (
-                        <span className="eyebrow border border-[var(--color-brand)] px-1.5 py-0.5 text-[var(--color-brand)]">
-                          Flagship
-                        </span>
-                      ) : null}
-                    </h2>
-                    <p className="text-sm leading-relaxed text-[var(--color-fg-muted)]">{b.dek}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <span className="eyebrow text-[var(--color-fg-muted)]">
-                      {b.readMins} min
-                    </span>
-                    <ArrowUpRight className="size-4 text-[var(--color-fg-subtle)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-brand)]" />
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section aria-label="All briefings" className="container-x section-y">
+        <ul className="border-t-2 border-[var(--color-border)]">
+          {sorted.map((b) => (
+            <li key={b.slug} className="border-b-2 border-[var(--color-border)]">
+              <Link href={`/briefings/${b.slug}`} className="group grid items-start gap-x-10 gap-y-3 py-7 md:grid-cols-[9rem_1.3fr_1fr_auto] md:py-8">
+                <span className="flex items-center gap-4 md:flex-col md:items-start md:gap-2.5">
+                  <span className={cn("eyebrow border-2 border-[var(--ink)] px-2 py-1 font-bold", TONE_CLASS[briefingTone(b.category)])}>{b.category}</span>
+                  <span className="eyebrow text-[var(--color-fg-muted)]">{fmt(b.date)}</span>
+                </span>
+                <h2 className="text-balance font-display text-title-2 font-bold transition-colors group-hover:text-[var(--color-brand)]">{b.title}</h2>
+                <p className="text-callout leading-relaxed text-[var(--color-fg-muted)]">{b.dek}</p>
+                <span className="eyebrow flex items-center gap-3 text-[var(--color-fg-muted)]">
+                  {b.readMins} min
+                  <ArrowUpRight aria-hidden className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );

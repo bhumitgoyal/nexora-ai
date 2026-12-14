@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 type GlowButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
+  variant?: "primary" | "secondary" | "ghost" | "inverse" | "outline";
   size?: "sm" | "md" | "lg";
   className?: string;
   withArrow?: boolean;
@@ -36,6 +36,11 @@ export function GlowButton({
       "border-2 border-[var(--color-brand)] bg-[var(--color-brand)] text-white shadow-[var(--shadow-hard-sm)] hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)]",
     secondary:
       "border-2 border-[var(--color-border)] bg-transparent text-[var(--color-fg)] hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]",
+    // on a colour band: filled with, or drawn in, whatever the text colour is
+    inverse:
+      "border-2 border-[var(--color-fg)] bg-[var(--color-fg)] text-[var(--color-bg)] hover:bg-transparent hover:text-[var(--color-fg)]",
+    outline:
+      "border-2 border-[var(--color-fg)] text-[var(--color-fg)] hover:bg-[var(--color-fg)] hover:text-[var(--color-bg)]",
     ghost:
       "border-2 border-transparent text-[var(--color-fg-muted)] hover:border-[var(--color-border)] hover:text-[var(--color-fg)]",
   };

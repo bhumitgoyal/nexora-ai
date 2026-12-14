@@ -1,28 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ArrowRight, ShieldCheck, Zap, Lock, Code2, HelpCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { Reveal } from "@/components/shared/Reveal";
+import { PageHero } from "@/components/shared/PageHero";
 import { pricingTiers, pricingPrinciples, pricingFaqs, scopingSteps } from "@/content/pricing";
 
 export function PricingContent() {
   return (
     <>
-      <section className="section-y relative isolate overflow-hidden ">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
-        <div className="container-x relative z-10">
-          <SectionHeader
-            as="h1"
-            eyebrow="Engagement Models"
-            title="Tailored fixed scopes. Guaranteed deliverables. 100% code ownership."
-            subtitle="Because every business's workflows and systems are subjective, we deliver transparent, fixed-price proposals scoped specifically to your tools. Milestone demos every 7 days, and deployment directly into your own cloud environment."
-          />
-        </div>
-      </section>
+      <PageHero
+        tone="sand"
+        eyebrow="Engagement models"
+        size="title"
+        wide
+        lines={["Fixed scopes.", "Guaranteed deliverables.", "100% code ownership."]}
+        subtitle="Every business's workflows and systems are different, so every proposal is fixed-price and scoped to your tools. Milestone demos every 7 days, deployed directly into your own cloud environment."
+        aside={
+          <ul className="border-t-2 border-[var(--color-border)]">
+            {pricingTiers.map((tier) => (
+              <li key={tier.id} className="border-b-2 border-[var(--color-border)]">
+                <a href={`#${tier.id}`} className="group flex min-h-16 items-center justify-between gap-4 py-3">
+                  <span className="font-display text-title-3 font-bold underline-offset-4 group-hover:underline">{tier.name}</span>
+                  <span className="eyebrow shrink-0 font-bold">{tier.timeline}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        }
+      />
 
       {/* Main Pricing Tiers Grid */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-bg-elev)] py-16 md:py-24">
+      <section className="bg-[var(--color-bg)] py-16 md:py-24">
         <div className="container-x">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {pricingTiers.map((tier) => {
@@ -30,7 +39,8 @@ export function PricingContent() {
               return (
                 <div
                   key={tier.id}
-                  className={`relative flex flex-col justify-between border-2 p-8 md:p-10 transition ${
+                  id={tier.id}
+                  className={`relative scroll-mt-28 flex flex-col justify-between border-2 p-8 md:p-10 transition ${
                     isFeatured
                       ? "border-[var(--color-brand)] bg-[var(--color-bg)] shadow-[8px_8px_0_var(--color-brand)]"
                       : "border-[var(--color-border)] bg-[var(--color-bg)] hover:border-[var(--color-brand)] hover:shadow-[6px_6px_0_var(--color-brand)]"
@@ -135,7 +145,7 @@ export function PricingContent() {
                 <h3 className="font-display text-lg font-bold text-[var(--color-fg)]">
                   {s.title}
                 </h3>
-                <p className="text-xs text-[var(--color-fg-muted)] leading-relaxed">
+                <p className="text-callout leading-relaxed text-[var(--color-fg-muted)]">
                   {s.description}
                 </p>
               </div>
@@ -145,7 +155,7 @@ export function PricingContent() {
       </section>
 
       {/* Principles & Code Ownership Section */}
-      <section className="section-y border-t border-[var(--color-border)] bg-[var(--color-bg-elev)] ">
+      <section className="band-ink section-y">
         <div className="container-x">
           <SectionHeader
             eyebrow="The Engineering Standard"
@@ -160,14 +170,14 @@ export function PricingContent() {
                 className="flex flex-col gap-3 border-b border-[var(--color-border)] p-8 md:border-b-0 md:border-r last:border-r-0 bg-[var(--color-bg)]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="eyebrow font-bold text-[var(--color-brand)]">
+                  <span className="eyebrow font-bold text-[var(--color-fg)]">
                     ■ PRINCIPLE 0{idx + 1}
                   </span>
                 </div>
                 <h3 className="font-display text-lg font-bold text-[var(--color-fg)]">
                   {p.title}
                 </h3>
-                <p className="text-xs text-[var(--color-fg-muted)] leading-relaxed">
+                <p className="text-callout leading-relaxed text-[var(--color-fg-muted)]">
                   {p.description}
                 </p>
               </div>
@@ -188,11 +198,11 @@ export function PricingContent() {
           <div className="mt-12 flex flex-col divide-y divide-[var(--color-border)] border border-[var(--color-border)] bg-[var(--color-bg-elev)]">
             {pricingFaqs.map((faq, idx) => (
               <div key={idx} className="p-6 md:p-8">
-                <h4 className="flex items-center gap-2.5 font-display text-base font-bold text-[var(--color-fg)] md:text-lg">
+                <h3 className="flex items-center gap-2.5 font-display text-base font-bold text-[var(--color-fg)] md:text-lg">
                   <span className="size-2 bg-[var(--color-brand)]" />
                   {faq.question}
-                </h4>
-                <p className="mt-3 text-sm text-[var(--color-fg-muted)] leading-relaxed pl-4.5">
+                </h3>
+                <p className="mt-3 pl-4.5 text-callout leading-relaxed text-[var(--color-fg-muted)]">
                   {faq.answer}
                 </p>
               </div>

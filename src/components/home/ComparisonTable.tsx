@@ -45,9 +45,11 @@ const rows = [
 
 export function ComparisonTable() {
   return (
-    <section className="section-y border-t border-[var(--color-border)] ">
+    <section className="band-sand section-y border-t-2 border-[var(--color-border)]">
       <div className="container-x">
         <SectionHeader
+          align="left"
+          big
           eyebrow="The difference"
           title="What changes when your ops run on AI infrastructure."
           subtitle="The manual grind, side by side with the system that replaces it."
@@ -57,7 +59,7 @@ export function ComparisonTable() {
         <div className="mt-12 flex flex-col gap-4 md:hidden">
           {rows.map((row, i) => (
             <Reveal key={row.task} delay={i * 0.05}>
-              <div className="border border-[var(--color-border)] bg-[var(--color-bg)]">
+              <div className="sheet border-2 border-[var(--color-border)]">
                 <div className="border-b border-[var(--color-border)] bg-[var(--color-bg-elev)] px-4 py-3">
                   <span className="font-display text-sm font-semibold tracking-tight text-[var(--color-fg)]">
                     {row.task}
@@ -88,7 +90,7 @@ export function ComparisonTable() {
 
         {/* Desktop: side-by-side table */}
         <Reveal delay={0.1} className="hidden md:block">
-          <div className="mt-14 overflow-x-auto border border-[var(--color-border)] bg-[var(--color-bg)]">
+          <div className="sheet mt-14 overflow-x-auto border-2 border-[var(--color-border)] shadow-[var(--shadow-hard-lg)]">
             <Table>
               <TableHeader>
                 <TableRow className="border-b border-[var(--color-border)] hover:bg-transparent">

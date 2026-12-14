@@ -48,16 +48,18 @@ export function Switchboard() {
   });
 
   return (
-    <section className="section-y relative border-t border-[var(--color-border)]">
-      <div className="container-x">
+    <section className="band-ink section-y relative">
+      <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         <SectionHeader
+          align="left"
+          big
           eyebrow="The switchboard"
           title="What the layer printed this morning."
           subtitle="Every line timestamped, logged and auditable."
         />
 
         <Reveal delay={0.1}>
-          <div className="mx-auto mt-14 max-w-2xl border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] shadow-[6px_6px_0_var(--color-border)]">
+          <div className="sheet border-2 border-[var(--color-border)] shadow-[6px_6px_0_var(--color-brand)]">
             {/* header strip */}
             <div className="flex items-center justify-between border-b-2 border-[var(--color-border)] px-4 py-2.5 md:px-5">
               <span className="eyebrow font-bold text-[var(--color-fg)]">

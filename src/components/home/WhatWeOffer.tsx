@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { useId, useState, type KeyboardEvent } from "react";
 import { DURATION, EASE } from "@/lib/motion";
 import { site } from "@/content/site";
-import { ArrowUpRight, Building2, Megaphone, ShoppingBag, UtensilsCrossed, Stethoscope, Boxes, type LucideIcon } from "lucide-react";
+import { Building2, Megaphone, ShoppingBag, UtensilsCrossed, Stethoscope, Boxes, type LucideIcon } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
-import { Reveal } from "@/components/shared/Reveal";
+import { GlowButton } from "@/components/shared/GlowButton";
+import { TONE_CLASS, type Tone } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 
 type Offering = {
@@ -17,13 +17,14 @@ type Offering = {
   description: string;
   solved: string[];
   href: string;
-  accentClass: string;
+  tone: Tone;
 };
 
 const offerings: Offering[] = [
   {
     icon: Megaphone,
     label: "Marketing Agencies",
+    tone: "red",
     tagline: "Scale delivery without scaling headcount.",
     description:
       "Problem-specific AI automation for agencies (report generation, campaign monitoring, client outreach) so your team ships better work faster and takes on more clients.",
@@ -35,11 +36,11 @@ const offerings: Offering[] = [
       "Client onboarding automation",
     ],
     href: "/what-we-offer#agencies",
-    accentClass: "border-[var(--color-brand)] text-[var(--color-brand)]",
   },
   {
     icon: ShoppingBag,
     label: "E-commerce Brands",
+    tone: "sand",
     tagline: "Recover 15–20% of abandoned carts automatically, while you sleep.",
     description:
       "Custom AI automation for Shopify stores, DTC brands, and Amazon sellers: cart recovery, confirmation calls, lead generation, and workflow automation that compounds revenue.",
@@ -52,11 +53,11 @@ const offerings: Offering[] = [
       "Brand-aware inbound & outbound voice bots",
     ],
     href: "/what-we-offer#ecommerce",
-    accentClass: "border-[var(--color-fg)] text-[var(--color-fg)]",
   },
   {
     icon: UtensilsCrossed,
     label: "Hospitality & F&B",
+    tone: "ink",
     tagline: "Deliver exceptional experiences, hands-free.",
     description:
       "AI-powered automation for restaurants, hotels, and food businesses: reservations, guest communication, staff scheduling, and demand forecasting, so your team focuses on service, not admin.",
@@ -68,11 +69,11 @@ const offerings: Offering[] = [
       "Post-visit review follow-up flows",
     ],
     href: "/what-we-offer#restaurants",
-    accentClass: "border-[var(--color-fg)] text-[var(--color-fg)]",
   },
   {
     icon: Building2,
     label: "Real Estate & Property",
+    tone: "ink",
     tagline: "Close faster. Manage smarter.",
     description:
       "Custom AI automation for property managers, agents, and developers: tenant communication, lead nurturing, listing generation, and document workflows that run 24/7 without your team touching them.",
@@ -85,11 +86,11 @@ const offerings: Offering[] = [
       "Property inspection report automation",
     ],
     href: "/what-we-offer#realestate",
-    accentClass: "border-[var(--color-brand)] text-[var(--color-brand)]",
   },
   {
     icon: Stethoscope,
     label: "Healthcare & Clinics",
+    tone: "sand",
     tagline: "Cut front-desk admin by ~30%. Every reminder, intake form, and follow-up runs itself.",
     description:
       "Intelligent automation for clinics, diagnostic centres, and health providers: appointment scheduling, patient reminders, intake forms, and follow-up workflows that reduce no-shows and free your staff.",
@@ -101,11 +102,11 @@ const offerings: Offering[] = [
       "Post-visit care instruction delivery",
     ],
     href: "/industries/healthcare",
-    accentClass: "border-[var(--color-brand)] text-[var(--color-brand)]",
   },
   {
     icon: Boxes,
     label: "B2B & SaaS Teams",
+    tone: "red",
     tagline: "Win back ~40% of your ops team's week. The busywork between your tools, gone.",
     description:
       "Custom internal tools and operations automation for B2B and SaaS teams: the dashboards, CRM hygiene, onboarding, and cross-tool data shuffling that quietly eats the week, so your people build pipeline, not spreadsheets.",
@@ -118,7 +119,6 @@ const offerings: Offering[] = [
       "Renewal & churn-risk alerts",
     ],
     href: "/what-we-offer#b2b",
-    accentClass: "border-[var(--color-fg)] text-[var(--color-fg)]",
   },
 ];
 
@@ -149,111 +149,76 @@ export function WhatWeOffer() {
   };
 
   return (
-    <section className="section-y relative border-t border-[var(--color-border)]">
-      <div className="container-x">
-        <SectionHeader
-          eyebrow="The infrastructure"
-          title={<>One <span className="text-[var(--color-brand)]">AI layer</span>, shaped to how your industry works.</>}
-          subtitle="Pick your industry. See what's already running."
-        />
+    <section className={cn("relative isolate overflow-hidden border-y-2 border-[var(--ink)]", TONE_CLASS[item.tone])}>
+      {/* the industry's mark, printed oversized and running off the sheet */}
+      <Icon aria-hidden strokeWidth={0.6} className="absolute -bottom-20 -right-20 -z-10 size-80 opacity-[0.12] md:-right-12 md:size-[36rem]" />
+      <div className="container-x section-y">
+        <SectionHeader align="left" big eyebrow="The infrastructure · pick your industry" title="One AI layer, shaped to how your industry works." />
 
-        <Reveal delay={0.1}>
-          <div className="mt-12 grid border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-            <div
-              role="tablist"
-              aria-label="Industries"
-              aria-orientation="vertical"
-              onKeyDown={onKey}
-              className="scrollbar-hide flex overflow-x-auto border-b-2 border-[var(--color-border)] lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-r-2"
-            >
-              {orderedOfferings.map((o, i) => {
-                const TabIcon = o.icon;
-                const selected = i === active;
-                return (
-                  <button
-                    key={o.label}
-                    id={`${uid}-tab-${i}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls={`${uid}-panel`}
-                    tabIndex={selected ? 0 : -1}
-                    onClick={() => setActive(i)}
-                    className={cn(
-                      "relative flex min-h-14 shrink-0 items-center gap-3 px-5 text-left font-display text-base font-semibold transition-colors lg:border-b lg:border-[var(--color-border)]/30 lg:last:border-b-0",
-                      selected ? "text-white" : "text-[var(--color-fg)] hover:bg-[var(--color-bg)]",
-                    )}
-                  >
-                    {selected ? (
-                      <motion.span layoutId={`${uid}-active`} className="absolute inset-0 bg-[var(--color-brand)]" transition={{ type: "spring", duration: 0.4, bounce: 0 }} />
-                    ) : null}
-                    <TabIcon aria-hidden className="relative size-4 shrink-0" />
-                    <span className="relative whitespace-nowrap">{o.label}</span>
-                    <span aria-hidden className={cn("relative ml-auto hidden font-mono text-xs lg:inline", selected ? "text-white" : "text-[var(--color-fg-subtle)]")}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </button>
-                );
-              })}
+        <div
+          role="tablist"
+          aria-label="Industries"
+          onKeyDown={onKey}
+          className="scrollbar-hide -mx-6 mt-10 flex gap-2 overflow-x-auto px-6 md:mx-0 md:flex-wrap md:px-0"
+        >
+          {orderedOfferings.map((o, i) => {
+            const TabIcon = o.icon;
+            const selected = i === active;
+            return (
+              <button
+                key={o.label}
+                id={`${uid}-tab-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`${uid}-panel`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={cn(
+                  "inline-flex min-h-12 shrink-0 items-center gap-2.5 whitespace-nowrap border-2 border-[var(--color-fg)] px-4 text-callout font-semibold",
+                  selected ? "bg-[var(--color-fg)] text-[var(--color-bg)]" : "text-[var(--color-fg)]",
+                )}
+              >
+                <TabIcon aria-hidden className="size-4" />
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`} className="mt-12 min-h-[34rem] md:min-h-[24rem]">
+          <motion.div
+            key={item.label}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: DURATION.fast, ease: EASE }}
+            className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16"
+          >
+            <div className="flex flex-col items-start gap-6">
+              <h3 className="text-balance font-display text-title-2 font-bold">{item.tagline}</h3>
+              <p className="max-w-lg text-pretty text-body text-[var(--color-fg-muted)]">{item.description}</p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <GlowButton href={item.href} variant="inverse" withArrow>
+                  See the full map
+                </GlowButton>
+                <GlowButton href="/contact" variant="outline">
+                  {site.cta.primary}
+                </GlowButton>
+              </div>
             </div>
-
-            <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`} className="relative min-h-[26rem] bg-[var(--color-bg)] p-6 sm:p-8 md:p-10">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: DURATION.fast, ease: EASE }}
-                  className="flex h-full flex-col gap-6"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="inline-flex size-14 shrink-0 items-center justify-center border-2 border-[var(--color-brand)] bg-[var(--color-bg-elev)] text-[var(--color-brand)] shadow-[var(--shadow-hard-sm)]">
-                      <Icon aria-hidden className="size-6" />
-                    </span>
-                    <div>
-                      <h3 className="font-display text-title-3 font-semibold">{item.label}</h3>
-                      <p className="mt-1 text-lead text-[var(--color-fg-muted)]">{item.tagline}</p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <p className="eyebrow mb-2 text-[var(--color-fg-muted)]">Running in production</p>
-                    <ol className="grid border-t-2 border-[var(--color-border)] sm:grid-cols-2 sm:gap-x-6">
-                      {item.solved.map((a, idx) => (
-                        <motion.li
-                          key={a}
-                          initial={{ opacity: 0, x: -8 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: DURATION.fast, ease: EASE, delay: 0.04 * idx }}
-                          className="flex min-h-12 items-center gap-3 border-b border-[var(--color-border)]/30 py-2 text-callout"
-                        >
-                          <span className="font-mono text-xs font-bold text-[var(--color-brand)]">{String(idx + 1).padStart(2, "0")}</span>
-                          <span className="text-[var(--color-fg)]">{a}</span>
-                        </motion.li>
-                      ))}
-                    </ol>
-                  </div>
-
-                  <div className="mt-auto flex flex-wrap items-center gap-3 pt-2">
-                    <Link
-                      href={item.href}
-                      className="press inline-flex min-h-12 items-center gap-2 border-2 border-[var(--color-border)] px-5 text-callout font-semibold transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
-                    >
-                      See the {item.label.toLowerCase()} map <ArrowUpRight aria-hidden className="size-4" />
-                    </Link>
-                    <Link
-                      href="/contact"
-                      className="inline-flex min-h-12 items-center gap-1 text-callout font-semibold text-[var(--color-brand)] underline-offset-4 hover:underline"
-                    >
-                      {site.cta.primary} <ArrowUpRight aria-hidden className="size-4" />
-                    </Link>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+            <div>
+              <p className="eyebrow font-bold">Running in production</p>
+              <ol className="mt-3 border-t-2 border-[var(--color-border)]">
+                {item.solved.map((a, idx) => (
+                  <li key={a} className="flex min-h-14 items-center gap-5 border-b border-[var(--color-border)] py-2 text-body font-semibold">
+                    <span className="eyebrow w-6 font-bold">{String(idx + 1).padStart(2, "0")}</span>
+                    {a}
+                  </li>
+                ))}
+              </ol>
             </div>
-          </div>
-        </Reveal>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

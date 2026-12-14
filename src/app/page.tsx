@@ -20,7 +20,6 @@ import { Governance } from "@/components/home/Governance";
 import { PricingSection } from "@/components/home/PricingSection";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CtaBanner } from "@/components/home/CtaBanner";
-import { Perforation } from "@/components/shared/Perforation";
 
 export const metadata: Metadata = pageMetadata({
   title: { absolute: "Nuvero AI · AI Infrastructure for Your Business" },
@@ -50,7 +49,6 @@ export default function HomePage() {
       <OpsLedger />
       <Switchboard />
       <InteractiveAgentDemo />
-      <Perforation label="The record continues" />
       <AgentRoster />
       <LayerAssembly />
       <WiringDiagram />

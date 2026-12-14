@@ -5,6 +5,12 @@
    JS pins use the same string (PIN_QUERY in src/lib/motion.ts). */
 @custom-variant pin (@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference));
 
+/* Fixed inks: unlike the --color-* roles, these never change inside a colour band. */
+:root {
+  --ink: #003049;
+  --paper: #FDF0D5;
+}
+
 @theme {
   --color-bg: #FDF0D5;
   --color-bg-elev: #F5E4C0;
@@ -201,6 +207,48 @@
       linear-gradient(rgba(0, 48, 73, 0.07) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0, 48, 73, 0.07) 1px, transparent 1px);
     background-size: 48px 48px;
+  }
+
+  /* Colour bands. Each one re-points the palette tokens, so any section,
+     header or rule placed inside is legible without knowing where it sits.
+     Wrap cream cards inside a band in .sheet to get the paper palette back. */
+  .band-ink {
+    --color-bg: var(--ink);
+    --color-bg-elev: #0b3d58;
+    --color-fg: var(--paper);
+    --color-fg-muted: rgb(253 240 213 / 0.8);
+    --color-fg-subtle: rgb(253 240 213 / 0.8);
+    --color-accent-ink: #FDF0D5;
+    --color-border: #FDF0D5;
+  }
+  .band-red {
+    --color-bg: #C1121F;
+    --color-bg-elev: #C1121F;
+    --color-fg: #ffffff;
+    --color-fg-muted: #ffffff;
+    --color-fg-subtle: #ffffff;
+    --color-accent-ink: #ffffff;
+    --color-border: #ffffff;
+  }
+  .band-sand {
+    --color-bg: #EDD89D;
+    --color-bg-elev: #F5E4C0;
+    --color-fg-muted: #003049;
+    --color-fg-subtle: #003049;
+  }
+  .sheet {
+    --color-bg: #FDF0D5;
+    --color-bg-elev: #F5E4C0;
+    --color-surface: #EDD89D;
+    --color-fg: #003049;
+    --color-fg-muted: #1a4a66;
+    --color-fg-subtle: #3b5b72;
+    --color-accent-ink: #2f5873;
+    --color-border: #003049;
+  }
+  .band-ink, .band-red, .band-sand, .sheet {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
   }
 
   .dot-bg {

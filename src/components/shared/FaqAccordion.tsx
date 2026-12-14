@@ -10,7 +10,7 @@ export function FaqAccordion({ items }: { items: Faq[] }) {
         <AccordionItem
           key={item.question}
           value={`item-${i}`}
-          className="card-surface overflow-hidden"
+          className="sheet overflow-hidden border-2 border-[var(--color-border)]"
         >
           <AccordionTrigger className="gap-6 px-6 py-5 text-left text-base font-medium text-[var(--color-fg)] hover:no-underline md:text-lg">
             {item.question}

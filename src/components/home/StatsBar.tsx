@@ -10,7 +10,7 @@ const stats = [
 // systems-shipped count already sits in the hero — say each thing once.)
 export function StatsBar() {
   return (
-    <section aria-label="Nuvero in numbers" className="relative border-b border-[var(--color-border)]">
+    <section aria-label="Nuvero in numbers" className="band-red relative border-b-2 border-[var(--ink)]">
       <dl className="container-x grid grid-cols-3">
         {stats.map((s, i) => (
           <div
@@ -20,7 +20,7 @@ export function StatsBar() {
               (i > 0 ? "border-l pl-3 sm:pl-6" : "pr-3 sm:pr-6")
             }
           >
-            <dd className="order-1 font-display text-2xl font-semibold tabular-nums tracking-tight text-[var(--color-brand)] sm:text-4xl md:text-5xl">
+            <dd className="order-1 font-display text-2xl font-bold tabular-nums tracking-tight sm:text-5xl md:text-7xl">
               <CountUp value={s.value} suffix={s.suffix} decimals={s.decimals} />
             </dd>
             <dt className="order-2 text-[13px] leading-snug text-[var(--color-fg-muted)] sm:text-callout">{s.label}</dt>

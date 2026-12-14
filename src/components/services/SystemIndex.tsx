@@ -8,8 +8,8 @@ import { ArrowDown } from "lucide-react";
 // like the contents page of an equipment manual.
 export function SystemIndex() {
   return (
-    <Reveal delay={0.1}>
-      <div className="mx-auto max-w-3xl border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)]">
+    <Reveal priority delay={0.1}>
+      <div className="sheet border-2 shadow-[var(--shadow-hard)] border-[var(--color-border)] bg-[var(--color-bg-elev)]">
         <div className="flex items-center justify-between border-b-2 border-[var(--color-border)] px-4 py-2.5 md:px-6">
           <span className="eyebrow font-bold text-[var(--color-fg)]">
             Systems catalogue · Index
@@ -23,16 +23,13 @@ export function SystemIndex() {
             <li key={s.slug} className="border-b border-[var(--color-border)]/40 last:border-b-0">
               <a
                 href={`#${s.slug}`}
-                className="group flex min-h-[44px] items-center gap-3 px-4 py-2.5 transition-colors hover:bg-[var(--color-bg)] md:gap-5 md:px-6"
+                className="group flex min-h-11 items-center gap-3 px-4 py-1.5 transition-colors hover:bg-[var(--color-bg)] md:gap-5 md:px-6"
               >
                 <span className="shrink-0 font-mono text-[11px] font-bold tracking-[0.14em] text-[var(--color-brand)] md:text-xs">
                   SYS-{String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--color-fg)] transition-colors group-hover:text-[var(--color-brand)] md:text-base">
                   {s.title}
-                </span>
-                <span className="eyebrow hidden max-w-[220px] truncate text-[var(--color-fg-muted)] lg:block">
-                  {s.tech[0]} · {s.tech[1]}
                 </span>
                 <ArrowDown className="size-3.5 shrink-0 text-[var(--color-fg-subtle)] transition group-hover:translate-y-0.5 group-hover:text-[var(--color-brand)]" />
               </a>

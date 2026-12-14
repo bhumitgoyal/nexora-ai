@@ -49,7 +49,7 @@ function CommissionRecord() {
   const leads = useLiveCount(1318, 1, 2600, live);
 
   return (
-    <div ref={recordRef} className="relative border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] p-5 shadow-[6px_6px_0_var(--color-brand)] md:p-8">
+    <div ref={recordRef} className="sheet relative border-2 border-[var(--color-border)] p-5 shadow-[var(--shadow-hard-lg)] md:p-8">
       {/* stamped corner */}
       <span
         aria-hidden
@@ -134,21 +134,21 @@ function CommissionRecord() {
 
 export function AgentRoster() {
   return (
-    <section className="section-y relative ">
+    <section className="band-red section-y relative overflow-clip border-t-2 border-[var(--ink)]">
       <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         {/* copy */}
         <div>
           <Reveal>
-            <p className="eyebrow font-bold text-[var(--color-brand)]">
+            <p className="eyebrow font-bold">
               What a deployment is
             </p>
           </Reveal>
-          <h2 className="mt-5 font-display text-[2rem] font-bold leading-[1.08] tracking-[-0.03em] sm:text-4xl md:text-6xl md:leading-[1.05]">
+          <h2 className="mt-5 font-display text-title-1 font-bold leading-[1.12]!">
             <MaskReveal delay={0.08}>
               <span>Infrastructure with{" "}</span>
             </MaskReveal>
             <MaskReveal delay={0.2}>
-              <span className="text-[var(--color-brand)]">a job description.</span>
+              <span>a job description.</span>
             </MaskReveal>
           </h2>
           <Reveal delay={0.15}>
@@ -163,7 +163,7 @@ export function AgentRoster() {
             {TRAITS.map((trait, i) => (
               <Reveal key={trait.label} delay={0.2 + i * 0.07}>
                 <li className="flex items-start gap-3 text-sm md:text-base">
-                  <span className="mt-2 size-1.5 shrink-0 bg-[var(--color-brand)]" />
+                  <span className="mt-2 size-2 shrink-0 bg-[var(--color-fg)]" />
                   <span>
                     <strong className="font-semibold text-[var(--color-fg)]">{trait.label}:</strong>{" "}
                     <span className="text-[var(--color-fg-muted)]">{trait.body}</span>
@@ -175,7 +175,7 @@ export function AgentRoster() {
           <Reveal delay={0.5}>
             <Link
               href="/contact"
-              className="mt-9 inline-flex min-h-[44px] items-center gap-2 border-b-2 border-[var(--color-brand)] pb-1 text-sm font-semibold text-[var(--color-brand)] transition-colors hover:text-[var(--color-brand-strong)]"
+              className="mt-9 inline-flex min-h-[44px] items-center gap-2 border-b-2 border-[var(--color-fg)] pb-1 text-body font-semibold"
             >
               Commission your first system <ArrowRight className="size-4" />
             </Link>

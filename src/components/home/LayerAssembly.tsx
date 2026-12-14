@@ -91,7 +91,7 @@ export function LayerAssembly() {
   }, []);
 
   return (
-    <section aria-labelledby="layer-title" className="relative overflow-x-clip border-t border-[var(--color-border)] bg-[var(--color-bg)]">
+    <section aria-labelledby="layer-title" className="band-ink relative overflow-x-clip border-t-2 border-[var(--ink)]">
       <div ref={sectionRef} className="flex min-h-screen flex-col justify-center py-20 md:py-16">
         <div className="container-x grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
           <div className="flex flex-col gap-8">
@@ -101,7 +101,7 @@ export function LayerAssembly() {
               eyebrow="How it wires in"
               title={
                 <>
-                  Your tools, pulled into <span className="text-[var(--color-brand)]">one layer</span>.
+                  Your tools, pulled into one layer.
                 </>
               }
               subtitle="No rip-and-replace. It works across the tools you already pay for."
@@ -116,7 +116,7 @@ export function LayerAssembly() {
                     i === step ? "opacity-100" : "md:opacity-55",
                   )}
                 >
-                  <span className={cn("font-mono text-sm font-bold", i === step ? "text-[var(--color-brand)]" : "text-[var(--color-fg-subtle)]")}>
+                  <span className={cn("font-mono text-sm font-bold", "text-[var(--color-fg)]")}>
                     {s.no}
                   </span>
                   <span className="font-display text-title-3 font-semibold">{s.title}</span>
@@ -130,7 +130,7 @@ export function LayerAssembly() {
             ref={stageRef}
             role="img"
             aria-label="Six business tools — inbox, CRM, sheets, phone line, ERP and calendar — stacked under one Nuvero layer and stamped automated."
-            className="relative flex aspect-[4/3.4] w-full items-center justify-center border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] grid-bg"
+            className="sheet relative flex aspect-[4/3.4] w-full items-center justify-center border-2 border-[var(--color-border)] grid-bg shadow-[8px_8px_0_var(--color-brand)]"
           >
             <span aria-hidden className="eyebrow absolute left-4 top-3 text-[var(--color-fg-subtle)]">Fig. 1 · Assembly</span>
             <span aria-hidden className="eyebrow absolute bottom-3 right-4 text-[var(--color-fg-subtle)]">Sheet 04 / 12</span>

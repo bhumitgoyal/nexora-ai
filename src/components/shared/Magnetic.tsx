@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useCallback, type ReactNode } from "react";
-import { motion, useMotionValue, useSpring, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
+import { useReducedMotion } from "@/hooks/useMotionPreference";
 
 type MagneticProps = {
   children: ReactNode;

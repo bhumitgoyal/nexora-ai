@@ -1,39 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type React from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  AnimatePresence,
-} from "motion/react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
+import { useAmbientMotion, useReducedMotion } from "@/hooks/useMotionPreference";
+import Image from "next/image";
 import { VelocityMarquee } from "@/components/fx/VelocityMarquee";
-import { InkUnderline } from "@/components/fx/InkUnderline";
-import { Magnetic } from "@/components/shared/Magnetic";
+import { GlowButton } from "@/components/shared/GlowButton";
+import { Proof } from "@/components/work/Proof";
 import { MaskReveal } from "@/components/shared/MaskReveal";
 import { Reveal } from "@/components/shared/Reveal";
 import { Stamp } from "@/components/shared/Stamp";
 import { Scramble } from "@/components/fx/Scramble";
-import { NetworkField } from "@/components/home/NetworkField";
 import { EASE, DURATION } from "@/lib/motion";
 import { site } from "@/content/site";
-import { useAmbientMotion } from "@/hooks/useMotionPreference";
 
-const trustLogos = [
-  { name: "Southwest Gases", industry: "Energy & Utilities" },
-  { name: "GoHappy Club", industry: "Senior Wellness · D2C" },
-  { name: "Welders Supply USA", industry: "Industrial Supply" },
-  { name: "Marketrz Agency", industry: "Marketing & Media" },
-  { name: "CarBuddy Delhi", industry: "Automotive · D2C" },
-  { name: "Velocity Watches", industry: "Luxury E-commerce" },
-  { name: "Lifestyle Projects", industry: "Real Estate" },
-  { name: "The Health Factory", industry: "Health & Wellness" },
-  { name: "Arch Design", industry: "Architecture & Design" },
-  { name: "Arya Dining", industry: "Hospitality & F&B" },
+const trustLogos: { name: string; logo?: string }[] = [
+  { name: "Southwest Gases", logo: "/logos/swg.webp" },
+  { name: "GoHappy Club", logo: "/logos/gohappy.webp" },
+  { name: "Figured Media", logo: "/logos/figured.webp" },
+  { name: "Adfactors PR", logo: "/logos/adfactors.webp" },
+  { name: "Welders Supply USA" },
+  { name: "Marketrz Agency" },
+  { name: "CarBuddy Delhi" },
+  { name: "Velocity Watches" },
+  { name: "Lifestyle Projects" },
+  { name: "The Health Factory" },
+  { name: "Arch Design" },
+  { name: "Arya Dining" },
 ];
 
 const tickets = [
@@ -75,12 +68,6 @@ function LiveTicker() {
   );
 }
 
-const heroStats = [
-  { value: "4 hrs → 60 sec", label: "lead response time" },
-  { value: "31.5 hrs/wk", label: "returned per team" },
-  { value: "45 systems", label: "in production today" },
-];
-
 // A work order gets pulled, stamped AUTOMATED, and the next one slides in.
 // Print-shop brutalism: this is Nuvero's version of a hero animation.
 function JobTicket() {
@@ -106,7 +93,7 @@ function JobTicket() {
   const ticket = tickets[index];
 
   return (
-    <div className="relative h-14 w-full max-w-[340px] md:max-w-[380px]">
+    <div className="sheet relative h-14 w-full">
       <AnimatePresence mode="popLayout">
         <motion.div
           key={ticket.no}
@@ -135,107 +122,93 @@ function JobTicket() {
   );
 }
 
+// Real screens off the press, laid in a row that slides sideways as you scroll.
+const STRIP = [
+  { shot: { src: "/shots/figured-home.webp", alt: "Figured Media home page" }, rotate: -3, label: "Figured Media · live site" },
+  { shot: { src: "/demos/swg-erp.webp", alt: "Gas distributor operations dashboard on sample data" }, rotate: 2, label: "Southwest Gases · sample data" },
+  { shot: { src: "/shots/figured-home-phone.webp", alt: "Figured Media home page on a phone", phone: true }, rotate: -4 },
+  { shot: { src: "/demos/nuvero-outreach.webp", alt: "Nuvero outreach engine dashboard on sample data" }, rotate: 3, label: "Nuvero, in-house · sample data" },
+  { shot: { src: "/demos/swg-delivery.webp", alt: "Weekly delivery board on sample data" }, rotate: -2, label: "Southwest Gases · sample data" },
+];
+
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const contentY = useTransform(scrollYProgress, [0, 1], prefersReduced ? [0, 0] : [0, -40]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], prefersReduced ? [1, 1] : [1, 0.5]);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const stripX = useTransform(scrollYProgress, [0, 1], ["0%", "-32%"]);
 
   // Everything above the fold reveals with CSS from first paint (Reveal/MaskReveal
-  // `priority`) — the headline is the LCP element and must never wait for JS.
+  // `priority`): the headline is the LCP element and must never wait for JS.
   return (
-    <section ref={sectionRef} className="relative isolate flex min-h-[92svh] items-center overflow-hidden border-b border-[var(--color-border)] pb-16 pt-10 md:min-h-screen md:pt-16">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-60" />
-      <div className="absolute inset-0 -z-10">
-        <NetworkField />
-      </div>
+    <section ref={sectionRef} className="band-ink relative isolate overflow-hidden">
+      <div aria-hidden className="grid-bg absolute inset-0 -z-10 opacity-20" />
 
-      <span aria-hidden className="nv-fade-in absolute left-6 top-24 hidden h-12 w-12 border-b-2 border-r-2 border-[var(--color-brand)] opacity-30 md:block" style={{ "--nv-delay": "1.1s" } as React.CSSProperties} />
-      <span aria-hidden className="nv-fade-in absolute bottom-24 right-6 hidden h-12 w-12 border-l-2 border-t-2 border-[var(--color-brand)] opacity-30 md:block" style={{ "--nv-delay": "1.2s" } as React.CSSProperties} />
-
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container-x relative z-10 flex flex-col items-center text-center">
+      <div className="container-x pt-8 md:pt-10">
         <Reveal priority className="max-w-full">
           <LiveTicker />
         </Reveal>
 
-        <h1 className="mt-8 flex max-w-5xl flex-col items-center font-display text-display font-bold text-[var(--color-fg)]">
-          <MaskReveal priority delay={0.1}>
-            <span>
-              The <span className="relative inline-block text-[var(--color-brand)]">AI infrastructure<InkUnderline /></span>
-            </span>
-          </MaskReveal>
-          <MaskReveal priority delay={0.22}>
-            <span>your business runs on.</span>
-          </MaskReveal>
+        <h1 className="mt-6 font-display text-display font-bold leading-[1.12]!">
+          {/* overprinted: the two words that matter, knocked out of a red block */}
+          <MaskReveal priority delay={0.08}>
+            The{" "}
+            <span className="box-decoration-clone bg-[var(--color-brand)] px-[0.12em] pb-[0.04em] text-white md:inline-block">AI infrastructure</span>
+          </MaskReveal>{" "}
+          <MaskReveal priority delay={0.19}>your business runs on.</MaskReveal>
         </h1>
 
-        {/* The largest text on a phone: painted straight away, never faded in. */}
-        <p className="mt-6 max-w-xl text-pretty text-lead text-[var(--color-fg-muted)]">
-          Agents trained on how your company works. Customers answered in
-          60 seconds. 30+ hours a week back to your team.
-        </p>
-
-        <Reveal priority delay={0.55} className="mt-7 flex w-full justify-center">
-          <JobTicket />
-        </Reveal>
-
-        <Reveal priority delay={0.65} className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
-          <Magnetic className="w-full sm:w-auto">
-            <Link
-              href="/contact"
-              className="press group inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-7 py-3.5 text-base font-semibold text-white shadow-[var(--shadow-hard)] transition-colors hover:border-[var(--color-brand-strong)] hover:bg-[var(--color-brand-strong)] sm:w-auto"
-            >
-              {site.cta.primary}
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.25} />
-            </Link>
-          </Magnetic>
-          <Link
-            href="/work"
-            className="press inline-flex min-h-12 w-full items-center justify-center gap-2 border-2 border-[var(--color-border)] bg-transparent px-7 py-3.5 text-base font-semibold text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)] sm:w-auto"
-          >
-            {site.cta.secondary}
-          </Link>
-        </Reveal>
-
-        <Reveal priority delay={0.75} className="mt-8 w-full max-w-2xl">
-          <dl className="grid grid-cols-1 gap-px border border-[var(--color-border)] bg-[var(--color-border)] sm:grid-cols-3">
-            {heroStats.map((s) => (
-              <div key={s.label} className="flex flex-col gap-0.5 bg-[var(--color-bg-elev)] px-4 py-3">
-                <dt className="eyebrow order-2 text-[var(--color-fg-subtle)]">{s.label}</dt>
-                <dd className="order-1 font-display text-xl font-bold tabular-nums tracking-tight text-[var(--color-brand)]">
-                  {s.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 px-4 text-center text-callout text-[var(--color-fg-subtle)]">
-            30-min call · you own the code · your data stays in your stack
-          </p>
-        </Reveal>
-
-        <Reveal priority delay={0.9} className="mt-14 flex w-full flex-col items-center gap-5 md:mt-16">
-          <h2 className="eyebrow text-[var(--color-fg-subtle)]">
-            Businesses running on Nuvero infrastructure
-          </h2>
-          <div className="w-full">
-            <VelocityMarquee baseVelocity={-1.6}>
-              {trustLogos.map((logo) => (
-                <span key={logo.name} className="flex items-center gap-5">
-                  <span className="whitespace-nowrap font-display text-base font-semibold tracking-tight text-[var(--color-fg)]">
-                    {logo.name}
-                  </span>
-                  <span aria-hidden className="size-1.5 shrink-0 bg-[var(--color-brand)]" />
-                </span>
-              ))}
-            </VelocityMarquee>
+        <div className="mt-7 grid items-end gap-x-14 gap-y-7 lg:grid-cols-[1fr_auto]">
+          {/* The largest text on a phone: painted straight away, never faded in. */}
+          <div>
+            <p className="max-w-xl text-pretty text-lead text-[var(--color-fg-muted)]">
+              Agents trained on how your company works. Customers answered in
+              60 seconds. 30+ hours a week back to your team.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <GlowButton href="/contact" size="lg" withArrow>{site.cta.primary}</GlowButton>
+              <GlowButton href="/work" size="lg" variant="outline">{site.cta.secondary}</GlowButton>
+            </div>
+            <p className="mt-4 text-callout text-[var(--color-fg-muted)]">
+              30-min call · you own the code · your data stays in your stack
+            </p>
           </div>
-        </Reveal>
+          <Reveal priority delay={0.3} className="w-full lg:w-[380px]">
+            <JobTicket />
+          </Reveal>
+        </div>
+      </div>
+
+      <motion.div
+        style={{ x: prefersReduced ? 0 : stripX }}
+        className="mt-12 flex w-max items-center gap-6 pb-14 pl-6 md:mt-10 md:gap-10 md:pb-20 md:pl-10"
+      >
+        {STRIP.map(({ shot, rotate, label }, i) => (
+          <Proof
+            key={shot.src}
+            shot={shot}
+            rotate={rotate}
+            label={label}
+            priority={i < 2}
+            sizes={shot.phone ? "(min-width: 768px) 14vw, 30vw" : "(min-width: 768px) 36vw, 74vw"}
+            className={shot.phone ? "w-[30vw] shrink-0 md:w-[14vw]" : "w-[74vw] shrink-0 md:w-[36vw]"}
+          />
+        ))}
       </motion.div>
+
+      <div className="sheet border-t-2 border-[var(--ink)] py-5">
+        <h2 className="sr-only">Businesses running on Nuvero infrastructure</h2>
+        <VelocityMarquee baseVelocity={-1.6}>
+          {trustLogos.map((client) => (
+            <span key={client.name} className="flex items-center gap-5">
+              <span className="flex items-center gap-3 whitespace-nowrap font-display text-title-3 font-bold">
+                {client.logo ? <Image src={client.logo} alt="" width={36} height={36} className="size-9 border-2 border-[var(--color-border)]" /> : null}
+                {client.name}
+              </span>
+              <span aria-hidden className="size-2 shrink-0 bg-[var(--color-brand)]" />
+            </span>
+          ))}
+        </VelocityMarquee>
+      </div>
     </section>
   );
 }

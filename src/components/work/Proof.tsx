@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/hooks/useMotionPreference";
 import { cn } from "@/lib/utils";
 import type { Shot } from "@/content/workVisuals";
 
@@ -30,17 +31,17 @@ export function Proof({ shot, label, rotate = 0, drift = 0, priority, sizes = "(
     <div ref={ref} className={className}>
       <motion.figure
         style={{ y: still ? 0 : y, rotate }}
-        className="relative border-2 border-[var(--color-border)] bg-[var(--color-bg)] p-2 shadow-[var(--shadow-hard-lg)] md:p-3"
+        className="sheet relative border-2 border-[var(--color-border)] p-2 shadow-[var(--shadow-hard-lg)] md:p-3"
       >
         <CropMarks />
         <Image
           src={shot.src}
           alt={shot.alt}
-          width={shot.phone ? 780 : 1600}
-          height={shot.phone ? 1688 : 1000}
+          width={shot.portrait ? 764 : shot.phone ? 780 : 1600}
+          height={shot.portrait ? 844 : shot.phone ? 1688 : 1000}
           sizes={sizes}
           priority={priority}
-          className={cn("block w-full border border-[var(--color-border)] object-cover object-top", shot.phone ? "aspect-[780/1400]" : "aspect-[16/10]")}
+          className={cn("block w-full border border-[var(--color-border)] object-cover object-top", shot.portrait ? "aspect-[764/844]" : shot.phone ? "aspect-[780/1400]" : "aspect-[16/10]")}
         />
         {label ? (
           <figcaption className="eyebrow flex items-center gap-2 pt-2 text-[var(--color-fg-muted)] md:pt-3">
