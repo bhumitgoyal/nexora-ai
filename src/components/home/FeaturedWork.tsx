@@ -2,7 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ArrowLeft, ArrowRight, Mic, Bot, Megaphone, Truck, Target, Search, Boxes, FileText, Send } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Mic, Bot, Megaphone, Truck, Target, Search, Boxes, FileText, Send, ShieldCheck } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { Tilt } from "@/components/fx/Tilt";
 
@@ -189,6 +189,25 @@ const workItems: WorkItem[] = [
       { metric: "~10 min", label: "daily review to run the pipeline" },
       { metric: "0", label: "emails sent without human approval" },
       { metric: "100%", label: "of contacts carry provenance" },
+    ],
+  },
+  {
+    no: "10",
+    href: "/work/digital-protection-desk",
+    client: "Public Institution",
+    industry: "Brand & Reputation Protection",
+    headline: "Copied videos traced to the original, with the copyright complaint already filled in",
+    icon: ShieldCheck,
+    highlights: [
+      "Matches cropped, flipped, or re-voiced copies to the source video",
+      "Finds impersonator accounts and look-alike websites",
+      "Picks the right reporting route for each case",
+      "Staff approve every complaint before it is filed",
+    ],
+    impact: [
+      { metric: "3,200+", label: "look-alike domains checked nightly" },
+      { metric: "24", label: "scheduled watch jobs" },
+      { metric: "1 card", label: "per case, ready to file" },
     ],
   },
 ];

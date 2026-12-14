@@ -86,6 +86,7 @@ const LOGOS = {
   "nuvero-outreach-engine": { file: "scripts/logos/nuvero.png", accent: "#C1121F" },
   "nuvero-automation-workflows": { file: "scripts/logos/nuvero.png", accent: "#C1121F" },
   "adfactors-pr-wire-booking": { file: "scripts/logos/adfactors.svg", accent: "#E28F26" },
+  "figured-media-website": { file: "scripts/logos/figured.svg", accent: "#FF7DAA", tileBg: "#FF7DAA" },
 };
 
 const DEPLOYMENTS = [
@@ -103,6 +104,8 @@ const DEPLOYMENTS = [
   { slug: "vitopia-campus-assistant", name: "VITopia", subtitle: "Campus Assistant", caps: "FFCS  ·  EXAMS  ·  HOSTEL", accent: "#0D9488", icon: "graduation-cap" },
   { slug: "swg-delivery-connector", name: "Southwest Gases", subtitle: "AI Connector (MCP)", caps: "READ-ONLY  ·  CHATGPT  ·  CLAUDE", accent: "#6366F1", icon: "plug" },
   { slug: "digital-protection-desk", name: "Protection Desk", subtitle: "Takedown Infrastructure", caps: "DETECT  ·  PROVE  ·  REPORT", accent: "#C1121F", icon: "shield-check" },
+  { slug: "figured-media-website", name: "Figured Media", subtitle: "Web Presence", caps: "FILMS  ·  CREATORS  ·  ENQUIRIES", accent: "#C1121F", icon: "clapperboard" },
+  { slug: "client-health-dashboard", name: "Client Health", subtitle: "Excel to Dashboard", caps: "RENEWALS  ·  DUES  ·  AT-RISK", accent: "#0E7C86", icon: "chart-column" },
   { slug: "nuvero-automation-workflows", name: "Nuvero AI", subtitle: "Automation Workflows", caps: "CONTENT  ·  DISTRIBUTION  ·  FOLLOW-UPS", accent: "#DB2777", icon: "workflow" },
 ];
 

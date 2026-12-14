@@ -319,7 +319,7 @@ export default async function CaseStudyPage({
               Our approach
             </span>
             <h2 className="font-display text-2xl font-semibold md:text-3xl">
-              How we got from zero to live
+              How we built it
             </h2>
           </div>
           <ul className="flex flex-col gap-4">

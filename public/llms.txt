@@ -35,6 +35,9 @@ Key facts:
 
 ## Deployments
 
+- [Digital Protection Desk](https://www.nuvero.space/work/digital-protection-desk) (Brand & Reputation Protection): Infrastructure for a large public institution that finds copied videos, impersonator accounts and look-alike websites, and hands staff a ready-to-file complaint for each one.
+- [Figured Media: Website](https://www.nuvero.space/work/figured-media-website) (Marketing & Media): A film-led web presence for a creator agency, with separate brand and creator enquiries built to file into one Google Sheet.
+- [Client Health Dashboard](https://www.nuvero.space/work/client-health-dashboard) (B2B · Account Intelligence): A working prototype that turns one Excel sheet into renewals, dues and at-risk accounts, read in the browser and never uploaded.
 - [Southwest Gases: ERP](https://www.nuvero.space/work/southwest-gases-erp) (Energy & Utilities): A custom operations system for a packaged and bulk gas distributor: order entry, a drag-and-drop delivery and pickup board, cylinder rent ledgers, and invoices that generate on delivery and sync straight to QuickBooks, with…
 - [Newish: Brand Portal](https://www.nuvero.space/work/newish-brand-portal) (Creator Economy · Payments): Newish pays creators to post. We took a fragile single-file backend, with the brand portal's APIs never built and money-touching routes wide open, and rebuilt it into a secure, audited platform: brand top-ups in and automated…
 - [Nuvero AI: Outreach Engine](https://www.nuvero.space/work/nuvero-outreach-engine) (Sales & Outreach): Nuvero's own end-to-end outreach engine: it discovers leads across sources, dedupes and scores them, resolves verified contacts with provenance, drafts a personalized email for each under strict no-invented-facts rules, holds…

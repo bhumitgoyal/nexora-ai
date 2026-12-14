@@ -569,6 +569,72 @@ export const caseStudies: CaseStudy[] = [
     ],
     tech: ["Python", "Claude", "Gemini", "Meta IP Reporting", "YouTube Data API", "CertStream", "ffmpeg", "Tesseract", "Headless Chrome", "Google Cloud Run"],
   },
+  {
+    slug: "figured-media-website",
+    client: "Figured Media",
+    industry: "Marketing & Media",
+    title: "A film-led web presence for a creator agency, with brand and creator enquiries wired straight into one sheet.",
+    summary:
+      "Figured Media sells films and creators, so its site shows the work moving. We built the full presence, from home to newsroom, around short silent cuts of its own campaigns, with separate intake for brands and creators.",
+    duration: "Pre-launch build",
+    year: "2026",
+    gradient: "from-red-500/40 via-orange-500/20 to-amber-500/30",
+    image: "/posters/figured-media-website.webp",
+    challenge:
+      "An influencer agency is judged on its content, but video-heavy sites are usually slow and hard to update. Figured Media also speaks to two audiences at once, brands planning campaigns and creators looking for work, and each needs its own way in.",
+    approach: [
+      "Worked from the approved designs, and matched the colours and type to the Figma file.",
+      "Cut campaign and office footage into silent clips of a few seconds, each with a still first frame so pages never open on a blank box.",
+      "Kept shared text in one file and every article in its own, so news, FAQs and offices change without touching a layout.",
+      "Checked layouts down to 320px screens, and switched all motion off for visitors who ask for less of it.",
+    ],
+    solution: [
+      "A complete site: home, about, work, solutions, creator onboarding, careers, news, FAQs and contact.",
+      "A film library that drives the hero, the work cards and the solutions page.",
+      "Brand, creator and newsletter forms built to file into separate tabs of a Google Sheet the team owns.",
+      "Static pages with no server to run, so there is little to maintain and little to break.",
+    ],
+    results: [
+      { metric: "26", label: "short films cut and placed across the site" },
+      { metric: "3", label: "enquiry streams, each with its own tab" },
+      { metric: "0", label: "servers to maintain" },
+    ],
+    tech: ["Astro", "TypeScript", "Google Apps Script", "Google Sheets", "ffmpeg", "Figma", "Vercel"],
+  },
+  // Client deliberately unnamed: the work is under NDA. Keep their name, internal
+  // terms, figures and demo link out of this entry.
+  {
+    slug: "client-health-dashboard",
+    client: "Professional Services Firm",
+    industry: "B2B · Account Intelligence",
+    title: "A client health dashboard that turns one Excel sheet into renewals, dues and at-risk accounts at a glance.",
+    summary:
+      "Drop in the spreadsheet the team already keeps and it becomes a working dashboard: which contracts are ending, who owes what, and which clients need attention first. The sheet is read in the browser and never uploaded.",
+    duration: "Working prototype",
+    year: "2026",
+    gradient: "from-violet-500/40 via-fuchsia-500/20 to-cyan-500/30",
+    image: "/posters/client-health-dashboard.webp",
+    challenge:
+      "Account data often lives in one wide spreadsheet. Everything is in there, but nobody can see which clients are drifting until a renewal or a payment has already slipped.",
+    approach: [
+      "Kept Excel as the source, so nobody has to change how they record their accounts.",
+      "Matched columns by their heading rather than position, so a rearranged sheet still loads.",
+      "Made the at-risk rule visible and adjustable: contract end dates, overdue payments, escalations and satisfaction scores.",
+      "Built the public demo on invented data, with a check that stops the build if a real name appears.",
+    ],
+    solution: [
+      "An overview of renewals, outstanding dues and at-risk clients, with filters, saved views and typo-tolerant search.",
+      "Pages for contracts, account managers and business units, plus a full record for every client.",
+      "A data checks page that points out gaps and figures that do not add up in the sheet.",
+      "Month-on-month history, client comparison, exports and an email-ready summary.",
+    ],
+    results: [
+      { metric: "1 file", label: "in, a full dashboard out" },
+      { metric: "11", label: "views built from the same sheet" },
+      { metric: "0", label: "spreadsheets uploaded to a server" },
+    ],
+    tech: ["JavaScript", "Excel", "Python", "openpyxl", "Vercel"],
+  },
 ];
 
 export const featuredCaseStudies = caseStudies.filter((c) => c.featured);
