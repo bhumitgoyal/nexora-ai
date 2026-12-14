@@ -5,13 +5,13 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { ViewTransition } from "react";
-import { ArrowLeft, ArrowRight, Calendar, Building2, MonitorPlay, KeyRound, Coins } from "lucide-react";
+import { ArrowLeft, ArrowRight, MonitorPlay, KeyRound, Coins } from "lucide-react";
 import { getDeployments } from "@/lib/deployments";
 import { caseStudies as curatedStudies } from "@/content/caseStudies";
-import { GridBackground } from "@/components/shared/GridBackground";
+import { workVisuals } from "@/content/workVisuals";
+import { Proof } from "@/components/work/Proof";
 import { Reveal } from "@/components/shared/Reveal";
 import { CtaBanner } from "@/components/home/CtaBanner";
-import { Progress } from "@/components/ui/progress";
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -20,11 +20,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-
-function parsePercent(metric: string): number | null {
-  const m = metric.replace(/[~<>+]/g, "").match(/(\d+)%/);
-  return m ? Math.min(100, parseInt(m[1], 10)) : null;
-}
 
 // Pre-render all known case studies at build time for instant (<30ms) edge delivery.
 // dynamicParams defaults to true, so newly added outreach feed deployments still
@@ -75,80 +70,67 @@ export default async function CaseStudyPage({
   const passcode = study.demoPasscode ?? local?.demoPasscode ?? "nuvero.space";
   const runningCost = study.runningCost ?? local?.runningCost;
   const demoDisplayUrl = demoUrl ? demoUrl.split("?")[0] : "";
-  // Show the poster (workflow diagram) beside the challenge, unless it is the same
-  // image as the demo snapshot (the 3 demo-only studies), which would just repeat it.
-  // The poster now leads the hero (it's the shared element the /work card morphs
-  // into), so the challenge section no longer repeats it.
-  const heroPoster = study.image ?? null;
-  const posterToShow = null as string | null;
+  const { logo, shots = [], siteUrl } = workVisuals[study.slug] ?? {};
+  const desk = shots.find((s) => !s.phone);
+  const phone = shots.find((s) => s.phone);
+  const moreShots = shots.filter((s) => s !== desk && s !== phone);
 
   return (
     <>
       <CaseStudyJsonLd study={study} />
-      <section className="relative isolate overflow-hidden">
-        <GridBackground interactive={false} />
-
-        <div className="container-x relative z-10 pt-12 md:pt-16">
+      {/* Full-bleed ink sheet: the claim on the left, the real screen (or the poster) on the right. */}
+      <section className="relative overflow-hidden border-b-2 border-[var(--color-border)] bg-[var(--color-fg)] text-[var(--color-on-ink)]">
+        <div className="container-x pt-4 md:pt-6">
           <Breadcrumb>
-            <BreadcrumbList className="text-xs text-[var(--color-fg-muted)]">
+            <BreadcrumbList className="text-xs text-[var(--color-on-ink-muted)]">
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/" className="hover:text-[var(--color-fg)]">Home</Link>
+                  <Link href="/" className="inline-flex min-h-11 items-center hover:text-[var(--color-on-ink)]">Home</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink asChild>
-                  <Link href="/work" className="hover:text-[var(--color-fg)]">Deployments</Link>
+                  <Link href="/work" className="inline-flex min-h-11 items-center hover:text-[var(--color-on-ink)]">Deployments</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage className="text-[var(--color-fg)]">{study.client}</BreadcrumbPage>
+                <BreadcrumbPage className="text-[var(--color-on-ink)]">{study.client}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
         </div>
 
-        <div className="container-x relative z-10 py-10 md:py-14">
+        <div className="container-x grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="flex flex-col gap-6">
-            {heroPoster ? (
-              <ViewTransition name={`work-poster-${study.slug}`}>
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-2 border-[var(--color-border)] bg-[var(--color-brand)] shadow-[var(--shadow-hard)] md:aspect-[21/9] lg:aspect-[3/1]">
-                  <Image
-                    src={heroPoster}
-                    alt={`${study.client} · workflow built by Nuvero AI`}
-                    fill
-                    priority
-                    sizes="(min-width: 1280px) 1200px, 100vw"
-                    className="object-cover object-top"
-                  />
-                </div>
-              </ViewTransition>
-            ) : null}
             <Reveal priority>
-              <div className="eyebrow flex flex-wrap items-center gap-3 text-[var(--color-fg-muted)]">
-                <span className="inline-flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1">
-                  <Building2 className="size-3" /> {study.industry}
-                </span>
-                <span className="inline-flex items-center gap-2 border border-[var(--color-border)] bg-[var(--color-bg-elev)] px-3 py-1">
-                  <Calendar className="size-3" /> {study.duration} · {study.year}
-                </span>
+              <div className="flex items-center gap-4">
+                {logo ? <Image src={logo} alt="" width={64} height={64} className="size-14 border-2 border-[var(--color-on-ink)] md:size-16" /> : null}
+                <div className="flex flex-col gap-1.5">
+                  <span className="font-display text-title-3 font-semibold">{study.client}</span>
+                  <span className="eyebrow text-[var(--color-on-ink-muted)]">{study.industry} · {study.duration} · {study.year}</span>
+                </div>
               </div>
             </Reveal>
-            <Reveal priority delay={0.05}>
-              <p className="font-mono text-sm font-bold text-[var(--color-brand)]">{study.client}</p>
+            <Reveal priority delay={0.08}>
+              <h1 className="text-pretty font-display text-title-2 font-semibold">{study.title}</h1>
             </Reveal>
-            <Reveal priority delay={0.1}>
-              <h1 className="max-w-4xl text-balance font-display text-title-1 font-semibold">
-                {study.title}
-              </h1>
+            <Reveal priority delay={0.14}>
+              <p className="text-pretty text-lead text-[var(--color-on-ink-muted)]">{study.summary}</p>
             </Reveal>
-            <Reveal priority delay={0.15}>
-              <p className="max-w-3xl text-pretty text-lead text-[var(--color-fg-muted)]">
-                {study.summary}
-              </p>
-            </Reveal>
+            {siteUrl ? (
+              <Reveal priority delay={0.2}>
+                <a
+                  href={siteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 w-fit items-center gap-2 border-2 border-[var(--color-brand)] bg-[var(--color-brand)] px-6 text-callout font-semibold text-white transition-colors hover:bg-[var(--color-brand-strong)]"
+                >
+                  Visit {siteUrl.replace("https://", "")} <ArrowRight aria-hidden className="size-4" />
+                </a>
+              </Reveal>
+            ) : null}
             {demoUrl ? (
               <Reveal priority delay={0.2}>
                 <div className="flex flex-col gap-2">
@@ -162,22 +144,58 @@ export default async function CaseStudyPage({
                     Open the live demo
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </a>
-                  <span className="eyebrow text-[var(--color-fg-muted)]">
-                    Passcode <span className="text-[var(--color-fg-muted)]">{passcode}</span> · runs on sample data
+                  <span className="eyebrow text-[var(--color-on-ink-muted)]">
+                    Passcode <span className="text-[var(--color-on-ink)]">{passcode}</span> · runs on sample data
                   </span>
                 </div>
               </Reveal>
             ) : null}
           </div>
+
+          <ViewTransition name={`work-poster-${study.slug}`}>
+            <div className="relative lg:-mr-16">
+              {desk ? (
+                <div className={phone ? "pb-10 md:pb-14" : undefined}>
+                  <Proof shot={desk} label={siteUrl ? "Live site" : "Sample data"} rotate={2} drift={14} priority />
+                  {phone ? <Proof shot={phone} rotate={-5} drift={30} priority sizes="(min-width: 1024px) 13vw, 28vw" className="absolute -bottom-2 left-[-2%] w-[27%] lg:-left-8" /> : null}
+                </div>
+              ) : study.image ? (
+                <Proof shot={{ src: study.image, alt: `${study.client} poster` }} rotate={2} drift={14} priority />
+              ) : null}
+            </div>
+          </ViewTransition>
         </div>
       </section>
 
+      {/* The numbers, straight after the claim. */}
+      <section aria-label="Results" className="border-b-2 border-[var(--color-border)] bg-[var(--color-brand)] text-white">
+        <dl className="container-x grid grid-cols-1 divide-y-2 divide-white/30 md:grid-cols-3 md:divide-x-2 md:divide-y-0">
+          {study.results.map((r, i) => (
+            <Reveal key={r.label} delay={i * 0.06} className="flex flex-col-reverse justify-end gap-2 py-7 md:px-8 md:py-10 md:first:pl-0">
+              <dt className="text-callout text-white">{r.label}</dt>
+              <dd className="font-display text-title-1 font-bold [overflow-wrap:anywhere]">{r.metric}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+
+      {moreShots.length ? (
+        <section aria-label="More screens" className="container-x section-y pb-0">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+            {moreShots.map((s, i) => (
+              <Proof key={s.src} shot={s} label={`Proof ${String(i + 2).padStart(2, "0")}`} rotate={i % 2 ? 1.5 : -1.5} drift={i % 2 ? 24 : 8} sizes="(min-width: 768px) 50vw, 100vw" className={i % 2 ? "md:mt-16" : undefined} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {demoUrl ? (
-        <section className="container-x pt-4 md:pt-8">
+        <section className="container-x pt-16 md:pt-24">
           <Reveal>
             <div className="border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] shadow-[6px_6px_0_var(--color-brand)]">
-              <div className="grid grid-cols-1 lg:grid-cols-2">
-                {snapshot ? (
+              <div className={desk ? "grid grid-cols-1" : "grid grid-cols-1 lg:grid-cols-2"}>
+                {/* the hero already shows the screen when there is one */}
+                {snapshot && !desk ? (
                   <a
                     href={demoUrl}
                     target="_blank"
@@ -240,76 +258,22 @@ export default async function CaseStudyPage({
         </section>
       ) : null}
 
-      <section className="section-y container-x ">
-        <Reveal>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {study.results.map((r) => {
-              const pct = parsePercent(r.metric);
-              return (
-                <div key={r.label} className="card-surface flex flex-col gap-3 p-7">
-                  <span className="font-display text-4xl font-bold leading-none tracking-tight text-[var(--color-brand)] [overflow-wrap:anywhere] md:text-5xl">
-                    {r.metric}
-                  </span>
-                  <span className="text-sm text-[var(--color-fg-muted)]">{r.label}</span>
-                  {pct !== null && (
-                    <Progress
-                      value={pct}
-                      className="h-1 rounded-none bg-[var(--color-border)] [&>div]:bg-[var(--color-brand)] [&>div]:rounded-none"
-                    />
-                  )}
-                </div>
-              );
-            })}
+      <section className="container-x py-20 md:py-28">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <div className="flex flex-col gap-3">
+            <span className="eyebrow text-[var(--color-accent-ink)]">
+              The challenge
+            </span>
+            <h2 className="font-display text-2xl font-semibold md:text-3xl">
+              What we were up against
+            </h2>
           </div>
-        </Reveal>
-      </section>
-
-      <section className="container-x pb-20 md:pb-28">
-        {posterToShow ? (
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <Reveal>
-              <div className="overflow-hidden border-2 border-[var(--color-border)] bg-[var(--color-surface)] shadow-[6px_6px_0_var(--color-brand)]">
-                <Image
-                  src={posterToShow}
-                  alt={`${study.client} · AI automation workflow built by Nuvero AI`}
-                  width={1920}
-                  height={1080}
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="h-auto w-full"
-                />
-              </div>
-            </Reveal>
-            <div className="flex flex-col gap-4">
-              <span className="eyebrow text-[var(--color-accent-ink)]">
-                The challenge
-              </span>
-              <h2 className="font-display text-2xl font-semibold md:text-3xl">
-                What we were up against
-              </h2>
-              <Reveal>
-                <p className="text-pretty text-base leading-relaxed text-[var(--color-fg)] md:text-lg">
-                  {study.challenge}
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
-            <div className="flex flex-col gap-3">
-              <span className="eyebrow text-[var(--color-accent-ink)]">
-                The challenge
-              </span>
-              <h2 className="font-display text-2xl font-semibold md:text-3xl">
-                What we were up against
-              </h2>
-            </div>
-            <Reveal>
-              <p className="text-pretty text-base leading-relaxed text-[var(--color-fg)] md:text-lg">
-                {study.challenge}
-              </p>
-            </Reveal>
-          </div>
-        )}
+          <Reveal>
+            <p className="text-pretty text-base leading-relaxed text-[var(--color-fg)] md:text-lg">
+              {study.challenge}
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       <section className="container-x pb-20 md:pb-28">

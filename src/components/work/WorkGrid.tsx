@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { type CaseStudy } from "@/content/caseStudies";
+import { workVisuals } from "@/content/workVisuals";
 import { cn } from "@/lib/utils";
 import { DURATION, EASE } from "@/lib/motion";
 import { Tilt } from "@/components/fx/Tilt";
@@ -39,7 +40,7 @@ export function WorkGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div role="group" aria-label="Filter deployments by sector" className="scrollbar-hide -mx-6 flex gap-2 overflow-x-auto px-6 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:justify-center lg:px-0">
+      <div role="group" aria-label="Filter deployments by sector" className="scrollbar-hide -mx-6 flex gap-2 overflow-x-auto px-6 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:px-0">
         {filters.map((f) => {
           const count = f === "All" ? caseStudies.length : caseStudies.filter((c) => groupOf(c.industry) === f).length;
           return (
@@ -89,6 +90,9 @@ export function WorkGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
 }
 
 function WorkCard({ study }: { study: CaseStudy }) {
+  const { logo, shots } = workVisuals[study.slug] ?? {};
+  const shot = shots?.[0];
+  const image = shot?.src ?? study.image;
   return (
     <Link
       href={`/work/${study.slug}`}
@@ -98,13 +102,13 @@ function WorkCard({ study }: { study: CaseStudy }) {
       {/* shared element: morphs into the case-study hero (React <ViewTransition>) */}
       <ViewTransition name={`work-poster-${study.slug}`}>
         <div className="relative aspect-[16/9] overflow-hidden border-b-2 border-[var(--color-border)] bg-[var(--color-brand)]">
-          {study.image ? (
+          {image ? (
             <Image
-              src={study.image}
-              alt={`${study.client} workflow diagram`}
+              src={image}
+              alt={shot?.alt ?? `${study.client} workflow diagram`}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 620px"
-              className="object-cover object-top"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
             <div className="absolute inset-0 grid-bg opacity-20" />
@@ -116,7 +120,10 @@ function WorkCard({ study }: { study: CaseStudy }) {
         </div>
       </ViewTransition>
       <div className="flex items-center justify-between gap-4 border-b border-[var(--color-border)] px-6 py-4">
-        <span className="font-display text-title-3 font-semibold">{study.client}</span>
+        <span className="flex items-center gap-3 font-display text-title-3 font-semibold">
+          {logo ? <Image src={logo} alt="" width={40} height={40} className="size-10 shrink-0 border border-[var(--color-border)]" /> : null}
+          {study.client}
+        </span>
         <ArrowUpRight aria-hidden className="size-5 text-[var(--color-brand)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </div>
       <div className="flex flex-1 flex-col gap-4 p-6">

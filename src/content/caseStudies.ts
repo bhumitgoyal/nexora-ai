@@ -576,7 +576,7 @@ export const caseStudies: CaseStudy[] = [
     title: "A film-led web presence for a creator agency, with brand and creator enquiries wired straight into one sheet.",
     summary:
       "Figured Media sells films and creators, so its site shows the work moving. We built the full presence, from home to newsroom, around short silent cuts of its own campaigns, with separate intake for brands and creators.",
-    duration: "Pre-launch build",
+    duration: "Live site",
     year: "2026",
     gradient: "from-red-500/40 via-orange-500/20 to-amber-500/30",
     image: "/posters/figured-media-website.webp",

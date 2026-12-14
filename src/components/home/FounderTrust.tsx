@@ -105,7 +105,7 @@ export function FounderTrust() {
                 </div>
                 <Link
                   href="/about"
-                  className="eyebrow flex items-center gap-2 font-bold text-[var(--color-brand)] hover:underline"
+                  className="eyebrow flex min-h-11 items-center gap-2 font-bold text-[var(--color-brand)] hover:underline"
                 >
                   <span>About the engineer →</span>
                 </Link>

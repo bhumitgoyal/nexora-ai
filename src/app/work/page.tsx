@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { WorkHero } from "@/components/work/WorkHero";
+import { WorkSpread } from "@/components/work/WorkSpread";
 import { WorkGrid } from "@/components/work/WorkGrid";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { CtaBanner } from "@/components/home/CtaBanner";
@@ -12,26 +14,32 @@ export const metadata: Metadata = pageMetadata({
   path: "/work",
 });
 
+// The deployments with screens worth a full-width sheet, in page order.
+const SPREADS = [
+  { slug: "figured-media-website", tone: "ink" },
+  { slug: "southwest-gases-erp", tone: "sand" },
+  { slug: "nuvero-outreach-engine", tone: "red" },
+] as const;
+
 export default async function WorkPage() {
   const deployments = await getDeployments();
+  const spreads = SPREADS.flatMap(({ slug, tone }) => {
+    const study = deployments.find((d) => d.slug === slug);
+    return study ? [{ study, tone }] : [];
+  });
+  const rest = deployments.filter((d) => !spreads.some((s) => s.study.slug === d.slug));
 
   return (
     <>
-      <section className="relative isolate overflow-hidden pb-8 pt-14 md:pb-10 md:pt-20">
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 dot-bg opacity-50" />
+      <WorkHero count={deployments.length} />
 
-        <div className="container-x relative z-10">
-          <SectionHeader
-            as="h1"
-            eyebrow="The deployment log"
-            title="Systems shipped. Numbers moved."
-            subtitle="Every deployment on this log runs in production today, with the metric it was commissioned to move and the proof it moved it."
-          />
-        </div>
-      </section>
+      {spreads.map((s, i) => (
+        <WorkSpread key={s.study.slug} study={s.study} tone={s.tone} flip={i % 2 === 1} no={String(i + 1).padStart(2, "0")} />
+      ))}
 
-      <section className="container-x pb-24">
-        <WorkGrid caseStudies={deployments} />
+      <section aria-labelledby="work-log-title" className="container-x section-y">
+        <SectionHeader id="work-log-title" align="left" eyebrow="The full log" title="Every other system on the sheet." className="mb-10" />
+        <WorkGrid caseStudies={rest} />
       </section>
 
       <CtaBanner />

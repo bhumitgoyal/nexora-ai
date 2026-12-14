@@ -119,7 +119,7 @@ function ServiceConsole({ sector }: { sector: Sector }) {
 
           <Link
             href="/work"
-            className="eyebrow mt-6 inline-flex items-center gap-1.5 font-bold text-[var(--color-bg)] underline underline-offset-4 transition-colors hover:text-[var(--color-brand)]"
+            className="eyebrow mt-3 inline-flex min-h-11 items-center gap-1.5 font-bold text-[var(--color-bg)] underline underline-offset-4 transition-colors hover:text-[var(--color-brand)]"
           >
             View case study <ArrowRight className="size-3" />
           </Link>

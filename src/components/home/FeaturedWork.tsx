@@ -1,9 +1,11 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowLeft, ArrowRight, Mic, Bot, Megaphone, Truck, Target, Search, Boxes, FileText, Send, ShieldCheck } from "lucide-react";
-import { SectionHeader } from "@/components/shared/SectionHeader";
+import { ArrowUpRight, ArrowLeft, ArrowRight, Mic, Bot, Megaphone, Truck, Target, Search, Boxes, FileText, Send, ShieldCheck, Clapperboard } from "lucide-react";
+import { workVisuals } from "@/content/workVisuals";
+import { SplitReveal } from "@/components/fx/SplitReveal";
 import { Tilt } from "@/components/fx/Tilt";
 
 type WorkItem = {
@@ -16,12 +18,34 @@ type WorkItem = {
   href: string;
   icon: React.ElementType;
   openSource?: boolean;
+  /** Card picture when the deployment has no real screen in workVisuals. */
+  image?: string;
 };
 
 const workItems: WorkItem[] = [
   {
     no: "01",
+    href: "/work/figured-media-website",
+    client: "Figured Media",
+    industry: "Marketing & Media",
+    headline: "A creator agency's site built around its own films, with every enquiry sorted by who sent it",
+    icon: Clapperboard,
+    highlights: [
+      "Short silent films drive the hero, work cards, and solutions page",
+      "Separate ways in for brands and for creators",
+      "News and FAQs change without touching a layout",
+      "Static pages with no server to run",
+    ],
+    impact: [
+      { metric: "26", label: "short films cut and placed" },
+      { metric: "3", label: "enquiry streams, each with its own tab" },
+      { metric: "0", label: "servers to maintain" },
+    ],
+  },
+  {
+    no: "02",
     href: "/work/southwest-gases-voice-concierge",
+    image: "/posters/southwest-gases-voice-concierge.webp",
     client: "Southwest Gases",
     industry: "Energy & Utilities",
     headline: "Every inbound call answered in <60s · every new lead followed up in <5 min",
@@ -39,8 +63,9 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "02",
+    no: "03",
     href: "/work/gohappy-club-member-assistant",
+    image: "/posters/gohappy-club-member-assistant.webp",
     client: "GoHappy Club",
     industry: "Senior Wellness · D2C",
     headline: "92% of queries self-served in 6 languages · LLM cost down ~60%",
@@ -58,8 +83,9 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "03",
+    no: "04",
     href: "/work/ai-marketing-campaign-orchestrator",
+    image: "/workflows/ai-marketing-campaign-orchestrator.webp",
     client: "Marketrz Agency",
     industry: "Marketing & Media",
     headline: "Full campaign kit in <15 min · down from 2 days, across 6+ channels",
@@ -77,7 +103,7 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "04",
+    no: "05",
     href: "/work/southwest-gases-delivery-schedule",
     client: "Southwest Gases",
     industry: "Energy & Utilities",
@@ -96,7 +122,7 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "05",
+    no: "06",
     href: "/work/southwest-gases-erp",
     client: "Southwest Gases",
     industry: "Energy & Utilities",
@@ -115,8 +141,9 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "06",
+    no: "07",
     href: "/work/linkedin-lead-intelligence-engine",
+    image: "/workflows/linkedin-lead-intelligence-engine.webp",
     client: "Multi-Client Deployment",
     industry: "B2B SaaS & Agencies",
     headline: "100% automated top-of-funnel · near-zero marginal lead cost, zero manual research",
@@ -134,8 +161,9 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "07",
+    no: "08",
     href: "/work",
+    image: "/proj-sba.jpeg",
     client: "SBA.gov Research Workflow",
     industry: "Government & SMB Data",
     headline: "1,000s of hidden SMBs found per run · hours of research collapsed to minutes",
@@ -154,8 +182,9 @@ const workItems: WorkItem[] = [
     openSource: true,
   },
   {
-    no: "08",
+    no: "09",
     href: "/work/adfactors-pr-wire-booking",
+    image: "/posters/adfactors-pr-wire-booking.webp",
     client: "Adfactors PR",
     industry: "PR & Communications",
     headline: "178 wire rate cards to a client-ready PDF quote in minutes, not hours",
@@ -173,7 +202,7 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "09",
+    no: "10",
     href: "/work/nuvero-outreach-engine",
     client: "Nuvero AI",
     industry: "Sales & Outreach",
@@ -192,8 +221,9 @@ const workItems: WorkItem[] = [
     ],
   },
   {
-    no: "10",
+    no: "11",
     href: "/work/digital-protection-desk",
+    image: "/posters/digital-protection-desk.webp",
     client: "Public Institution",
     industry: "Brand & Reputation Protection",
     headline: "Copied videos traced to the original, with the copyright complaint already filled in",
@@ -213,20 +243,31 @@ const workItems: WorkItem[] = [
 ];
 
 function WorkCard({ item }: { item: WorkItem }) {
+  const { logo, shots } = workVisuals[item.href.replace("/work/", "")] ?? {};
+  const image = shots?.[0].src ?? item.image;
   return (
     <Link
       href={item.href}
       data-cursor="Open"
-      className="group relative flex h-full w-[min(340px,82vw)] shrink-0 snap-start flex-col overflow-hidden border-2 border-[var(--color-border)] bg-[var(--color-bg-elev)] transition-[border-color,box-shadow] duration-200 hover:border-[var(--color-brand)] hover:shadow-[var(--shadow-hard-brand)]"
+      className="group relative flex h-full w-[min(400px,84vw)] shrink-0 snap-start flex-col overflow-hidden border-2 border-[var(--color-border)] bg-[var(--color-bg)] text-[var(--color-fg)] transition-shadow duration-200 hover:shadow-[var(--shadow-hard-brand)]"
     >
-      <div className="relative h-[110px] overflow-hidden bg-[var(--color-brand)]">
-        <div aria-hidden className="absolute inset-0 grid-bg opacity-20" />
-        <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between p-4">
-          <div>
-            <span className="eyebrow text-white">{item.industry}</span>
-            <div className="mt-0.5 font-display text-base font-semibold text-white">{item.client}</div>
-          </div>
-          <span className="font-mono text-xs font-semibold text-white">{item.no}</span>
+      <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-[var(--color-border)] bg-white">
+        {image ? (
+          <Image
+            src={image}
+            alt=""
+            fill
+            sizes="(min-width: 480px) 400px, 84vw"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
+          />
+        ) : null}
+        <span className="eyebrow absolute right-0 top-0 bg-[var(--color-brand)] px-2.5 py-1.5 text-white">{item.no}</span>
+      </div>
+      <div className="flex items-center gap-3 border-b-2 border-[var(--color-border)] px-5 py-3.5">
+        {logo ? <Image src={logo} alt="" width={40} height={40} className="size-10 shrink-0 border border-[var(--color-border)]" /> : null}
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <span className="font-display text-title-3 font-semibold">{item.client}</span>
+          <span className="eyebrow text-[var(--color-fg-muted)]">{item.industry}</span>
         </div>
       </div>
 
@@ -275,20 +316,27 @@ export function FeaturedWork() {
   };
 
   return (
-    <section aria-labelledby="featured-work-title" className="section-y relative border-t border-[var(--color-border)]">
+    <section aria-labelledby="featured-work-title" className="section-y relative overflow-hidden border-y-2 border-[var(--color-border)] bg-[var(--color-fg)] text-[var(--color-on-ink)]">
       <div className="container-x mb-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <SectionHeader
-          id="featured-work-title"
-          align="left"
-          eyebrow="Deployments"
-          title="Systems we've shipped that moved real business metrics."
-          subtitle="Every deployment starts with a number. Here is where it landed."
-        />
+        <div className="flex max-w-3xl flex-col gap-5">
+          <span className="eyebrow inline-flex items-center gap-2 text-[var(--color-on-ink)]">
+            <span aria-hidden className="size-1.5 bg-[var(--color-brand)]" />
+            Deployments
+          </span>
+          <SplitReveal>
+            <h2 id="featured-work-title" className="text-balance font-display text-title-1 font-bold leading-[1.12]">
+              Real systems. Real screens.
+            </h2>
+          </SplitReveal>
+          <p className="max-w-xl text-pretty text-lead text-[var(--color-on-ink-muted)]">
+            Every deployment starts with a number. Here is where it landed.
+          </p>
+        </div>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => page(-1)} disabled={edge.start} aria-label="Previous deployments" className="press inline-flex size-12 items-center justify-center border-2 border-[var(--color-border)] bg-[var(--color-bg)] shadow-[var(--shadow-hard-sm)] transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)] disabled:pointer-events-none disabled:opacity-40">
+          <button type="button" onClick={() => page(-1)} disabled={edge.start} aria-label="Previous deployments" className="press inline-flex size-12 items-center justify-center border-2 border-[var(--color-on-ink)] transition-colors hover:bg-[var(--color-on-ink)] hover:text-[var(--color-fg)] disabled:pointer-events-none disabled:opacity-40">
             <ArrowLeft className="size-5" />
           </button>
-          <button type="button" onClick={() => page(1)} disabled={edge.end} aria-label="Next deployments" className="press inline-flex size-12 items-center justify-center border-2 border-[var(--color-border)] bg-[var(--color-bg)] shadow-[var(--shadow-hard-sm)] transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)] disabled:pointer-events-none disabled:opacity-40">
+          <button type="button" onClick={() => page(1)} disabled={edge.end} aria-label="Next deployments" className="press inline-flex size-12 items-center justify-center border-2 border-[var(--color-on-ink)] transition-colors hover:bg-[var(--color-on-ink)] hover:text-[var(--color-fg)] disabled:pointer-events-none disabled:opacity-40">
             <ArrowRight className="size-5" />
           </button>
         </div>
@@ -312,7 +360,7 @@ export function FeaturedWork() {
       <div className="container-x mt-10 flex">
         <Link
           href="/work"
-          className="press inline-flex min-h-12 items-center gap-2 border-2 border-[var(--color-border)] px-6 text-callout font-semibold text-[var(--color-fg)] transition-colors hover:border-[var(--color-brand)] hover:text-[var(--color-brand)]"
+          className="press inline-flex min-h-12 items-center gap-2 border-2 border-[var(--color-on-ink)] px-6 text-callout font-semibold transition-colors hover:bg-[var(--color-on-ink)] hover:text-[var(--color-fg)]"
         >
           All deployments
           <ArrowUpRight className="size-4" />

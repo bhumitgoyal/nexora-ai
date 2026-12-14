@@ -174,12 +174,11 @@ export function Hero() {
           </MaskReveal>
         </h1>
 
-        <Reveal priority delay={0.45}>
-          <p className="mt-6 max-w-xl text-pretty text-lead text-[var(--color-fg-muted)]">
-            Agents trained on how your company works. Customers answered in
-            60 seconds. 30+ hours a week back to your team.
-          </p>
-        </Reveal>
+        {/* The largest text on a phone: painted straight away, never faded in. */}
+        <p className="mt-6 max-w-xl text-pretty text-lead text-[var(--color-fg-muted)]">
+          Agents trained on how your company works. Customers answered in
+          60 seconds. 30+ hours a week back to your team.
+        </p>
 
         <Reveal priority delay={0.55} className="mt-7 flex w-full justify-center">
           <JobTicket />
