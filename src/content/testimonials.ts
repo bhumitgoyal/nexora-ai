@@ -11,10 +11,10 @@ export const testimonials: Testimonial[] = [
   {
     quote:
       "Didn't think AI could handle our inbound calls properly but customers actually thank the voice agent now. We went from missing a bunch of calls to zero dropped leads, and our team stopped firefighting every morning.",
-    name: "Ravi Sharma",
+    name: "Ravi Tiwari",
     role: "Operations Manager",
     company: "Southwest Gases",
-    initials: "RS",
+    initials: "RT",
     gradient: "from-violet-500 to-fuchsia-500",
   },
   {
